@@ -1,0 +1,3026 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Lab Maya PIPAS: Pembuatan Biodiesel (Transesterifikasi 2 Tahap)
+    </title>
+    <link rel="icon" type="image/png" href="assets/wikrama-logo.png" />
+    <link rel="shortcut icon" type="image/png" href="assets/wikrama-logo.png" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6 Free CDN (100% Ikon Vektor, Tanpa Emoji) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <!-- Google Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Animasi Halus & Hidup Peralatan Laboratorium */
+      @keyframes bubbleFloat {
+        0% {
+          transform: translateY(0) scale(0.75);
+          opacity: 0.2;
+        }
+        40% {
+          opacity: 0.95;
+        }
+        100% {
+          transform: translateY(-48px) scale(1.2);
+          opacity: 0;
+        }
+      }
+      @keyframes spinMagnet {
+        0% {
+          transform: rotate(0deg) scaleX(1);
+        }
+        25% {
+          transform: rotate(4deg) scaleX(0.55);
+        }
+        50% {
+          transform: rotate(0deg) scaleX(0.25);
+        }
+        75% {
+          transform: rotate(-4deg) scaleX(0.55);
+        }
+        100% {
+          transform: rotate(0deg) scaleX(1);
+        }
+      }
+      @keyframes flowDash {
+        0% {
+          stroke-dashoffset: 24;
+        }
+        100% {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes refluxDrip {
+        0% {
+          transform: translateY(0);
+          opacity: 0.95;
+        }
+        80% {
+          transform: translateY(34px);
+          opacity: 0.9;
+        }
+        100% {
+          transform: translateY(42px);
+          opacity: 0;
+        }
+      }
+      @keyframes vaporRise {
+        0% {
+          transform: translateY(0);
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.65;
+        }
+        100% {
+          transform: translateY(-40px);
+          opacity: 0;
+        }
+      }
+      @keyframes dripFall {
+        0% {
+          transform: translateY(0) scale(0.9);
+          opacity: 1;
+        }
+        85% {
+          transform: translateY(34px) scale(1.05);
+          opacity: 0.95;
+        }
+        100% {
+          transform: translateY(42px) scale(0.7);
+          opacity: 0;
+        }
+      }
+      @keyframes liquidWave {
+        0%,
+        100% {
+          transform: translateX(0) skewX(0deg);
+        }
+        25% {
+          transform: translateX(-2px) skewX(-1.5deg);
+        }
+        75% {
+          transform: translateX(2px) skewX(1.5deg);
+        }
+      }
+      @keyframes foamPulse {
+        0%,
+        100% {
+          transform: scaleY(1);
+          opacity: 0.92;
+        }
+        50% {
+          transform: scaleY(1.06);
+          opacity: 1;
+        }
+      }
+      @keyframes funnelShake {
+        0%,
+        100% {
+          transform: rotate(0deg) translateX(0);
+        }
+        20% {
+          transform: rotate(-8deg) translateX(-4px);
+        }
+        40% {
+          transform: rotate(8deg) translateX(4px);
+        }
+        60% {
+          transform: rotate(-6deg) translateX(-3px);
+        }
+        80% {
+          transform: rotate(6deg) translateX(3px);
+        }
+      }
+      .anim-bubble {
+        animation: bubbleFloat 1.6s infinite ease-in;
+      }
+      .anim-bubble-d1 {
+        animation-delay: 0.45s;
+      }
+      .anim-bubble-d2 {
+        animation-delay: 0.9s;
+      }
+      .anim-bubble-d3 {
+        animation-delay: 1.3s;
+      }
+      .anim-stirrer {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spinMagnet 0.38s linear infinite;
+      }
+      .anim-water {
+        stroke-dasharray: 6 6;
+        animation: flowDash 0.65s linear infinite;
+      }
+      .anim-reflux-drip {
+        animation: refluxDrip 1.4s infinite ease-in;
+      }
+      .anim-vapor {
+        animation: vaporRise 2.1s infinite ease-out;
+      }
+      .anim-drip-fall {
+        animation: dripFall 0.7s infinite ease-in;
+      }
+      .anim-wave {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: liquidWave 1.2s infinite ease-in-out;
+      }
+      .anim-foam {
+        transform-box: fill-box;
+        transform-origin: bottom;
+        animation: foamPulse 1.4s infinite ease-in-out;
+      }
+      .anim-funnel-shake {
+        transform-box: fill-box;
+        transform-origin: 50% 45%;
+        animation: funnelShake 0.55s infinite ease-in-out;
+      }
+      /* Custom Scrollbar Minimalis */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f8fafc;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col"
+  >
+    <!-- Toast Container (Pengganti alert()) -->
+    <div
+      id="toast-container"
+      class="fixed top-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"
+    ></div>
+
+    <!-- Gerbang Login Siswa (Wajib Sebelum Mengakses Lab Maya) -->
+    <div
+      id="login-screen"
+      class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-slate-100 via-slate-50 to-teal-50/60"
+    >
+      <div
+        class="bg-white border border-slate-200 rounded-2xl max-w-lg w-full shadow-lg overflow-hidden"
+      >
+        <div class="px-6 sm:px-8 pt-7 pb-5 bg-slate-900 text-white">
+          <div class="flex items-center gap-3.5">
+            <img
+              src="assets/wikrama-logo.png"
+              onerror="
+                this.onerror = null;
+                this.src = 'https://placehold.co/96x96/0f766e/ffffff?text=WK';
+              "
+              alt="Logo SMK Wikrama"
+              class="w-12 h-12 rounded-full object-cover bg-white p-0.5 shrink-0"
+            />
+            <div>
+              <span
+                class="text-[11px] font-semibold uppercase tracking-wider text-teal-300"
+                >Praktikum Digital PIPAS</span
+              >
+              <h1 class="text-lg sm:text-xl font-bold leading-tight">
+                Lab Maya Pembuatan Biodiesel
+              </h1>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+            Silakan lengkapi identitas praktikan di bawah ini untuk memulai
+            simulasi <strong>Transesterifikasi 2 Tahap</strong> dan mencatat
+            data pada laporan praktikum.
+          </p>
+        </div>
+
+        <form
+          id="student-login-form"
+          onsubmit="handleStudentLogin(event)"
+          class="p-6 sm:p-8 space-y-4"
+        >
+          <div
+            id="login-error-box"
+            class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5"
+          >
+            <i
+              class="fa-solid fa-triangle-exclamation text-rose-600 mt-0.5 shrink-0"
+            ></i>
+            <span id="login-error-text"
+              >Semua kolom identitas wajib diisi dengan benar.</span
+            >
+          </div>
+
+          <div>
+            <label
+              for="login-nama"
+              class="block text-xs font-bold text-slate-700 mb-1.5"
+            >
+              <i class="fa-solid fa-user text-teal-700 mr-1.5"></i> Nama Lengkap
+              <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="login-nama"
+              placeholder="Contoh: Muhamad Frasya Raffadila"
+              autocomplete="name"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600"
+            />
+          </div>
+
+          <div>
+            <label
+              for="login-nis"
+              class="block text-xs font-bold text-slate-700 mb-1.5"
+            >
+              <i class="fa-solid fa-id-card text-teal-700 mr-1.5"></i> NIS
+              (Nomor Induk Siswa) <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="login-nis"
+              inputmode="numeric"
+              placeholder="Contoh: 12345678"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                for="login-rombel"
+                class="block text-xs font-bold text-slate-700 mb-1.5"
+              >
+                <i class="fa-solid fa-users text-teal-700 mr-1.5"></i> Rombel
+                <span class="text-rose-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="login-rombel"
+                placeholder="Contoh: PPLG X-3"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600"
+              />
+            </div>
+
+            <div>
+              <label
+                for="login-rayon"
+                class="block text-xs font-bold text-slate-700 mb-1.5"
+              >
+                <i class="fa-solid fa-location-dot text-teal-700 mr-1.5"></i>
+                Rayon <span class="text-rose-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="login-rayon"
+                placeholder="Contoh: Cisarua 5"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600"
+              />
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="w-full py-3 px-5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm"
+            >
+              <i class="fa-solid fa-right-to-bracket"></i>
+              <span>Masuk ke Ruang Lab Maya</span>
+            </button>
+          </div>
+
+          <div
+            class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500"
+          >
+            <span
+              ><i class="fa-solid fa-shield-halved text-teal-700 mr-1"></i>
+              Identitas otomatis tercatat di laporan</span
+            >
+            <span>PIPAS SMK WIKRAMA BOGOR</span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Wrapper Utama Aplikasi Lab Maya (Tampil setelah Login Valid) -->
+    <div id="lab-workspace" class="hidden flex-col min-h-screen">
+      <!-- Modal Referensi Teori & Rumus Modul PIPAS -->
+      <div
+        id="theory-modal"
+        class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4"
+      >
+        <div
+          class="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-xl p-6 sm:p-8"
+        >
+          <div
+            class="flex items-center justify-between border-b border-slate-200 pb-4 mb-5"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 border border-teal-200 flex items-center justify-center"
+              >
+                <i class="fa-solid fa-book-open text-base"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-slate-900">
+                  Landasan Teori & Rumus Modul PIPAS
+                </h3>
+                <p class="text-xs text-slate-500">
+                  Pembuatan Biodiesel (FAME) — Transesterifikasi 2 Tahap
+                </p>
+              </div>
+            </div>
+            <button
+              onclick="toggleTheoryModal(false)"
+              class="w-9 h-9 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition flex items-center justify-center"
+            >
+              <i class="fa-solid fa-xmark text-base"></i>
+            </button>
+          </div>
+
+          <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h4
+                class="font-bold text-slate-900 mb-1.5 flex items-center gap-2"
+              >
+                <i class="fa-solid fa-flask text-teal-700"></i> 1. Esterifikasi
+                Asam vs Transesterifikasi Basa
+              </h4>
+              <p class="mb-2">
+                <strong>Reaksi Esterifikasi:</strong> Menurunkan kadar asam
+                lemak bebas (FFA) memakai metanol dan katalis asam (<code
+                  class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-800"
+                  >H2SO4</code
+                >). Wajib dilakukan jika angka asam bahan baku
+                <strong>&gt; 3 mg KOH/g sampel</strong> agar tidak bereaksi
+                dengan KOH membentuk sabun.
+              </p>
+              <p>
+                <strong>Reaksi Transesterifikasi:</strong> Mengubah trigliserida
+                +
+                <code
+                  class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-800"
+                  >3 CH3OH</code
+                >
+                dengan katalis basa (<code
+                  class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-800"
+                  >KOH</code
+                >) menjadi <strong>FAME (Biodiesel)</strong> dan
+                <strong>Gliserol</strong>.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h4
+                class="font-bold text-slate-900 mb-1.5 flex items-center gap-2"
+              >
+                <i class="fa-solid fa-layer-group text-teal-700"></i> 2. Alasan
+                Teknis Transesterifikasi 2 Tahap
+              </h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li>
+                  Reaksi transesterifikasi bersifat
+                  <strong>bolak-balik (reversible)</strong>.
+                </li>
+                <li>
+                  <strong>Tahap 1 (80% Metanol + KOH):</strong> Mengonversi
+                  85–90% minyak. Gliserol yang terbentuk dipisahkan agar tidak
+                  menghambat kesetimbangan.
+                </li>
+                <li>
+                  <strong>Tahap 2 (20% Metanol + KOH segar):</strong> Mendorong
+                  sisa 10–15% minyak bereaksi tuntas hingga rendemen
+                  <strong>&gt; 98%</strong> sesuai standar SNI.
+                </li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200">
+              <h4 class="font-bold text-teal-950 mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-calculator text-teal-700"></i> 3. Rumus
+                Stoikiometri Praktikum
+              </h4>
+              <div
+                class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono bg-white p-3.5 rounded-xl border border-teal-100 text-slate-800"
+              >
+                <div>Bobot Minyak = &rho; (gr/mL) &times; V (mL)</div>
+                <div>Bobot Metanol = 15% &times; Bobot Minyak</div>
+                <div>Bobot KOH = 1,5% &times; Bobot Minyak</div>
+                <div>Pembagian = 80% (T1) : 20% (T2)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex justify-end">
+            <button
+              onclick="toggleTheoryModal(false)"
+              class="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold rounded-xl transition flex items-center gap-2"
+            >
+              <i class="fa-solid fa-check"></i> Tutup Referensi
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Header yang Bersih & Minimalis -->
+      <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:h-16 flex flex-wrap items-center justify-between gap-3"
+        >
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img
+              src="assets/wikrama-logo.png"
+              onerror="
+                this.onerror = null;
+                this.src = 'https://placehold.co/80x80/0f766e/ffffff?text=WK';
+              "
+              alt="Logo SMK Wikrama"
+              class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0"
+            />
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h1
+                  class="font-bold text-base sm:text-lg text-slate-900 truncate"
+                >
+                  Lab Maya PIPAS: Biodiesel
+                </h1>
+                <span
+                  class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-50 text-teal-700 border border-teal-200"
+                >
+                  Transesterifikasi 2 Tahap
+                </span>
+              </div>
+              <!-- Badge Identitas Siswa Aktif -->
+              <div
+                id="header-student-badge"
+                class="text-[11px] text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5"
+              >
+                <span class="font-semibold text-slate-800"
+                  ><i class="fa-solid fa-user-graduate text-teal-700 mr-1"></i
+                  ><span id="badge-nama">-</span></span
+                >
+                <span class="text-slate-300">|</span>
+                <span
+                  >NIS:
+                  <strong id="badge-nis" class="font-mono">-</strong></span
+                >
+                <span class="text-slate-300">|</span>
+                <span id="badge-rombel">-</span>
+                <span class="text-slate-300">|</span>
+                <span id="badge-rayon">-</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="hidden xl:flex items-center gap-2.5 mr-2">
+              <span
+                class="text-xs font-medium text-slate-500"
+                id="header-progress-text"
+                >0% Selesai</span
+              >
+              <div
+                class="w-24 bg-slate-100 h-2 rounded-full overflow-hidden border border-slate-200"
+              >
+                <div
+                  id="header-progress-bar"
+                  class="bg-teal-600 h-full transition-all duration-500"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+            <button
+              onclick="toggleTheoryModal(true)"
+              class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-book-open text-teal-700"></i>
+              <span class="hidden sm:inline">Materi & Rumus</span>
+            </button>
+            <button
+              onclick="resetSimulation()"
+              class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-semibold transition flex items-center gap-1.5"
+              title="Reset Praktikum"
+            >
+              <i class="fa-solid fa-rotate-right"></i>
+              <span class="hidden sm:inline">Reset</span>
+            </button>
+            <button
+              onclick="logoutStudent()"
+              class="px-3 py-2 rounded-xl border border-rose-200 bg-rose-50/60 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition flex items-center gap-1.5"
+              title="Ganti Siswa / Keluar"
+            >
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span>Keluar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stepper Navigasi Horizontal yang Rapi -->
+        <div class="bg-slate-50/80 border-t border-slate-200 overflow-x-auto">
+          <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2 min-w-[740px]"
+            id="stepper-bar"
+          >
+            <!-- Dirender via JS -->
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace: 2 Kolom Proporsional (Kontrol Kiri 7 Kolom, Aparatus Sticky Kanan 5 Kolom) -->
+      <main
+        class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8"
+      >
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start"
+        >
+          <!-- KOLOM KIRI (58% / 7 Kolom): Lembar Kerja & Kontrol Tahap Aktif -->
+          <section
+            class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm"
+            id="step-content-panel"
+          >
+            <!-- Konten tahap dirender dinamis via JS -->
+          </section>
+
+          <!-- KOLOM KANAN (42% / 5 Kolom, Sticky di Desktop): Visualisasi Aparatus Lab & Log -->
+          <aside class="lg:col-span-5 lg:sticky lg:top-32 space-y-5">
+            <div
+              class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm"
+            >
+              <!-- Bar Judul & Sensor Digital -->
+              <div
+                class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between gap-2"
+              >
+                <div class="flex items-center gap-2 min-w-0">
+                  <i class="fa-solid fa-microscope text-teal-400 text-sm"></i>
+                  <span
+                    class="text-xs font-semibold tracking-wide uppercase text-slate-200 truncate"
+                    id="visual-stage-label"
+                  >
+                    Rangkaian Labu Leher Tiga
+                  </span>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-mono shrink-0">
+                  <span
+                    class="px-2.5 py-1 rounded-lg bg-slate-800 text-amber-300 border border-slate-700 flex items-center gap-1.5"
+                  >
+                    <i class="fa-solid fa-temperature-half text-rose-400"></i>
+                    <span id="hud-temp">28°C</span>
+                  </span>
+                  <span
+                    class="px-2.5 py-1 rounded-lg bg-slate-800 text-teal-300 border border-slate-700"
+                    id="hud-metric"
+                  >
+                    Siap
+                  </span>
+                </div>
+              </div>
+
+              <!-- Area Kanvas SVG Aparatus Lab (Lapang & Tidak Bertabrakan) -->
+              <div
+                class="p-6 bg-gradient-to-b from-slate-50 to-white flex flex-col items-center justify-center border-b border-slate-100"
+              >
+                <div
+                  id="apparatus-svg-container"
+                  class="w-full max-w-[300px] flex items-center justify-center"
+                >
+                  <!-- SVG Dirender via JS -->
+                </div>
+
+                <!-- Status Singkat di Bawah Alat -->
+                <div
+                  class="mt-4 w-full px-4 py-2.5 rounded-xl bg-slate-100/80 border border-slate-200/80 text-xs text-slate-700 flex items-center gap-2.5"
+                >
+                  <i class="fa-solid fa-circle-info text-teal-700 shrink-0"></i>
+                  <span id="reactor-status-text" class="leading-snug"
+                    >Lengkapi APD dan rangkaian alat terlebih dahulu.</span
+                  >
+                </div>
+              </div>
+
+              <!-- Legenda Warna Fasa yang Ringkas -->
+              <div
+                class="px-5 py-3 bg-slate-50 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600"
+              >
+                <div class="flex items-center gap-1.5">
+                  <span
+                    class="w-2.5 h-2.5 rounded-full bg-amber-400 border border-amber-600"
+                  ></span>
+                  <span>Biodiesel (FAME)</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-950"></span>
+                  <span>Gliserol (Bawah)</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span
+                    class="w-2.5 h-2.5 rounded-full bg-slate-300 border border-slate-400"
+                  ></span>
+                  <span>Sabun (Jika FFA &gt; 3)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Catatan Pengamatan Ringkas -->
+            <div
+              class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm"
+            >
+              <div class="flex items-center justify-between mb-2">
+                <span
+                  class="text-xs font-bold text-slate-800 flex items-center gap-1.5"
+                >
+                  <i class="fa-solid fa-clipboard-list text-teal-700"></i> Log
+                  Pengamatan Lab
+                </span>
+                <span class="text-[11px] text-slate-400">Otomatis</span>
+              </div>
+              <div
+                id="observation-log"
+                class="text-xs text-slate-600 space-y-1.5 max-h-28 overflow-y-auto pr-1 font-mono"
+              >
+                <div class="text-teal-700">
+                  <i class="fa-solid fa-angle-right mr-1"></i> Sistem siap.
+                  Mulai pada Tahap 0: K3 & Alat.
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <!-- Footer Bersih -->
+      <footer
+        class="bg-white border-t border-slate-200 py-4 px-4 sm:px-6 lg:px-8 mt-10"
+      >
+        <div
+          class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500"
+        >
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-leaf text-teal-700"></i>
+            <a href="footerP.html" class="link-footer"
+              >Lab Maya PIPAS — Pembuatan Biodiesel Skala Laboratorium
+              (Transesterifikasi 2 Tahap)</a
+            >
+          </div>
+          <div>
+            Kelompok 5 —
+            <span class="font-semibold">SMK Wikrama Bogor</span> &copy; 2026
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // =========================================================================
+      // STATE UTAMA SIMULASI LAB MAYA PIPAS
+      // =========================================================================
+      const state = {
+        student: null, // { nama, nis, rombel, rayon }
+        currentStep: 0,
+        maxUnlockedStep: 0,
+        // Tahap 0: K3 & Kelengkapan Alat Lab
+        apd: {
+          labCoat: false,
+          gloves: false,
+          goggles: false,
+          mask: false,
+        },
+        equipment: {
+          threeNeckFlask: false,
+          condenserPump: false,
+          hotplateStirrer: false,
+          separatoryFunnel: false,
+          thermometer: false,
+        },
+        // Tahap 1: Uji Angka Asam (FFA) & Stoikiometri (Default Soal PDF: 500 mL & 0.9 gr/mL)
+        oilType: "low_ffa", // 'low_ffa' (< 3 mg KOH/g) | 'high_ffa' (> 3 mg KOH/g)
+        oilVolume: 500,
+        oilDensity: 0.9,
+        stoichiometryVerified: false,
+        studentInputs: {
+          oilMass: "",
+          totalMethanol: "",
+          totalKoh: "",
+          meth1: "",
+          koh1: "",
+          meth2: "",
+          koh2: "",
+        },
+        // Tahap 2: Reaksi Tahap 1 (Pra-esterifikasi H2SO4 jika FFA > 3 + Transesterifikasi 1 80%)
+        t1: {
+          esterificationDone: false,
+          esterificationRunning: false,
+          pumpOn: false,
+          stirrerOn: false,
+          temp: 28,
+          dosingPercent: 0, // Target 80%
+          timeElapsed: 0, // Target 60 menit
+          isRunning: false,
+          completed: false,
+          saponified: false,
+        },
+        // Tahap 3: Pemisahan Gliserol Tahap 1 (Corong Pisah)
+        sep1: {
+          settled: false,
+          glycerolRemaining: 100, // % lapisan gliserol bawah (100 -> 0)
+          biodieselLost: 0,
+          valveOpen: false,
+          completed: false,
+        },
+        // Tahap 4: Transesterifikasi Tahap 2 (20% Metoksida Segar) & Pemisahan 2
+        t2: {
+          temp: 35,
+          dosingPercent: 0, // Target 20%
+          timeElapsed: 0, // Target 60 menit
+          isRunning: false,
+          reactionDone: false,
+          glycerol2Remaining: 100,
+          completed: false,
+        },
+        // Tahap 5: Pencucian (3x Uap/Air Hangat 50°C + Kocok) & Pengeringan Labu Leher 3 (100°C, 30 mnt)
+        purification: {
+          washCycle: 0, // 0 - 3
+          washPhase: "idle", // 'idle' | 'shaking' | 'shaken' | 'draining'
+          currentPh: 10.5, // Menuju 7.0
+          vacuumModeActive: false,
+          vacuumTemp: 30, // Target 100°C
+          vacuumTime: 0, // Target 30 menit
+          vacuumRunning: false,
+          completed: false,
+        },
+        // Tahap 6: Evaluasi Pemahaman
+        quizAnswers: { q1: null, q2: null, q3: null },
+        quizSubmitted: false,
+      };
+
+      let timerInterval = null;
+      let valveInterval = null;
+      const STORAGE_KEY = "pipas_biodiesel_student_v1";
+
+      // =========================================================================
+      // LOGIKA GERBANG LOGIN SISWA
+      // =========================================================================
+      window.handleStudentLogin = function (e) {
+        if (e) e.preventDefault();
+        const nama = document.getElementById("login-nama").value.trim();
+        const nis = document.getElementById("login-nis").value.trim();
+        const rombel = document.getElementById("login-rombel").value.trim();
+        const rayon = document.getElementById("login-rayon").value.trim();
+        const errBox = document.getElementById("login-error-box");
+        const errText = document.getElementById("login-error-text");
+
+        if (!nama || !nis || !rombel || !rayon) {
+          errText.textContent =
+            "Semua kolom (Nama Lengkap, NIS, Rombel, dan Rayon) wajib diisi!";
+          errBox.classList.remove("hidden");
+          return false;
+        }
+
+        if (!/^[0-9]{4,15}$/.test(nis)) {
+          errText.textContent =
+            "NIS harus berupa angka yang valid (minimal 4 digit).";
+          errBox.classList.remove("hidden");
+          return false;
+        }
+
+        errBox.classList.add("hidden");
+        state.student = { nama, nis, rombel, rayon };
+        try {
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state.student));
+        } catch (err) {}
+
+        enterLabWorkspace();
+        addLog(
+          `Praktikan masuk: ${nama} (NIS: ${nis} | ${rombel} | ${rayon}).`,
+        );
+        showToast(`Selamat datang di Lab Maya PIPAS, ${nama}!`, "success");
+        return false;
+      };
+
+      window.enterLabWorkspace = function () {
+        if (!state.student) return;
+        document.getElementById("login-screen").classList.add("hidden");
+        const ws = document.getElementById("lab-workspace");
+        ws.classList.remove("hidden");
+        ws.classList.add("flex");
+
+        document.getElementById("badge-nama").textContent = state.student.nama;
+        document.getElementById("badge-nis").textContent = state.student.nis;
+        document.getElementById("badge-rombel").textContent =
+          state.student.rombel;
+        document.getElementById("badge-rayon").textContent =
+          state.student.rayon;
+
+        renderStepper();
+        renderStepContent();
+        renderApparatus();
+      };
+
+      window.logoutStudent = function () {
+        clearIntervals();
+        try {
+          sessionStorage.removeItem(STORAGE_KEY);
+        } catch (err) {}
+        state.student = null;
+        document.getElementById("lab-workspace").classList.add("hidden");
+        document.getElementById("lab-workspace").classList.remove("flex");
+        document.getElementById("login-screen").classList.remove("hidden");
+        showToast("Anda telah keluar dari sesi praktikum.", "info");
+      };
+
+      function restoreStudentSession() {
+        try {
+          const saved = sessionStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (
+              parsed &&
+              parsed.nama &&
+              parsed.nis &&
+              parsed.rombel &&
+              parsed.rayon
+            ) {
+              state.student = parsed;
+              enterLabWorkspace();
+              return;
+            }
+          }
+        } catch (err) {}
+      }
+
+      // =========================================================================
+      // DEFINISI TAHAPAN PRAKTIKUM (7 TAHAP TERSTRUKTUR)
+      // =========================================================================
+      const STEPS = [
+        {
+          id: 0,
+          short: "K3 & Alat",
+          title: "Persiapan K3 & Rangkaian Alat",
+          icon: "fa-shield-halved",
+        },
+        {
+          id: 1,
+          short: "Karakterisasi",
+          title: "Uji Angka Asam & Stoikiometri",
+          icon: "fa-calculator",
+        },
+        {
+          id: 2,
+          short: "Tahap 1 (80%)",
+          title: "Reaksi Transesterifikasi Tahap 1",
+          icon: "fa-fire-burner",
+        },
+        {
+          id: 3,
+          short: "Pisah Gliserol 1",
+          title: "Pemisahan Gliserol Tahap 1",
+          icon: "fa-filter",
+        },
+        {
+          id: 4,
+          short: "Tahap 2 (20%)",
+          title: "Transesterifikasi Tahap 2",
+          icon: "fa-layer-group",
+        },
+        {
+          id: 5,
+          short: "Cuci & Pengeringan",
+          title: "Pencucian & Pengeringan",
+          icon: "fa-droplet",
+        },
+        {
+          id: 6,
+          short: "Laporan Akhir",
+          title: "Evaluasi & Laporan Praktikum",
+          icon: "fa-file-lines",
+        },
+      ];
+
+      // =========================================================================
+      // UTILITAS UI: TOAST, MODAL, LOG & STOIKIOMETRI
+      // =========================================================================
+      function showToast(message, type = "info") {
+        const container = document.getElementById("toast-container");
+        const styles = {
+          success: {
+            wrap: "bg-emerald-50 border-emerald-200 text-emerald-900",
+            icon: "fa-circle-check text-emerald-600",
+          },
+          error: {
+            wrap: "bg-rose-50 border-rose-200 text-rose-900",
+            icon: "fa-triangle-exclamation text-rose-600",
+          },
+          warning: {
+            wrap: "bg-amber-50 border-amber-200 text-amber-900",
+            icon: "fa-circle-exclamation text-amber-600",
+          },
+          info: {
+            wrap: "bg-white border-slate-200 text-slate-800",
+            icon: "fa-circle-info text-teal-700",
+          },
+        };
+        const cfg = styles[type] || styles.info;
+
+        const el = document.createElement("div");
+        el.className = `pointer-events-auto border rounded-xl p-3.5 shadow-lg flex items-start gap-3 transition-all duration-300 ${cfg.wrap}`;
+        el.innerHTML = `
+          <i class="fa-solid ${cfg.icon} mt-0.5 text-base shrink-0"></i>
+          <div class="text-xs font-medium leading-relaxed flex-1">${message}</div>
+        `;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transform = "translateY(-6px)";
+          setTimeout(() => el.remove(), 300);
+        }, 4000);
+      }
+
+      function addLog(text) {
+        const logBox = document.getElementById("observation-log");
+        if (!logBox) return;
+        const now = new Date();
+        const timeStr = now.toTimeString().slice(0, 5);
+        const entry = document.createElement("div");
+        entry.className =
+          "text-slate-700 border-b border-slate-100 pb-1 last:border-b-0";
+        entry.innerHTML = `<span class="text-slate-400">[${timeStr}]</span> <span class="text-teal-700 font-semibold">&rsaquo;</span> ${text}`;
+        logBox.prepend(entry);
+      }
+
+      function toggleTheoryModal(show) {
+        const modal = document.getElementById("theory-modal");
+        if (show) {
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        } else {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+      }
+
+      function getStoichiometry() {
+        const oilMass = +(state.oilVolume * state.oilDensity).toFixed(2);
+        const totalMethanol = +(0.15 * oilMass).toFixed(2);
+        const totalKoh = +(0.015 * oilMass).toFixed(3);
+        return {
+          oilMass,
+          totalMethanol,
+          totalKoh,
+          meth1: +(0.8 * totalMethanol).toFixed(2),
+          koh1: +(0.8 * totalKoh).toFixed(3),
+          meth2: +(0.2 * totalMethanol).toFixed(2),
+          koh2: +(0.2 * totalKoh).toFixed(3),
+          washWaterVol: +(0.3 * state.oilVolume).toFixed(0),
+        };
+      }
+
+      function clearIntervals() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        if (valveInterval) {
+          clearInterval(valveInterval);
+          valveInterval = null;
+        }
+      }
+
+      function goToStep(stepIdx) {
+        if (stepIdx > state.maxUnlockedStep) {
+          showToast(
+            "Selesaikan langkah pada tahap ini terlebih dahulu.",
+            "warning",
+          );
+          return;
+        }
+        clearIntervals();
+        state.t1.isRunning = false;
+        state.t1.esterificationRunning = false;
+        state.t2.isRunning = false;
+        state.sep1.valveOpen = false;
+        if (
+          state.purification.washPhase === "shaking" ||
+          state.purification.washPhase === "draining"
+        ) {
+          state.purification.washPhase = "idle";
+        }
+        state.purification.vacuumRunning = false;
+        state.currentStep = stepIdx;
+        renderStepper();
+        renderStepContent();
+        renderApparatus();
+      }
+
+      function unlockAndNext(nextIdx) {
+        if (nextIdx > state.maxUnlockedStep) {
+          state.maxUnlockedStep = nextIdx;
+        }
+        goToStep(nextIdx);
+      }
+
+      function resetSimulation() {
+        clearIntervals();
+        state.currentStep = 0;
+        state.maxUnlockedStep = 0;
+        state.apd = {
+          labCoat: false,
+          gloves: false,
+          goggles: false,
+          mask: false,
+        };
+        state.equipment = {
+          threeNeckFlask: false,
+          condenserPump: false,
+          hotplateStirrer: false,
+          separatoryFunnel: false,
+          thermometer: false,
+        };
+        state.oilType = "low_ffa";
+        state.oilVolume = 500;
+        state.oilDensity = 0.9;
+        state.stoichiometryVerified = false;
+        state.studentInputs = {
+          oilMass: "",
+          totalMethanol: "",
+          totalKoh: "",
+          meth1: "",
+          koh1: "",
+          meth2: "",
+          koh2: "",
+        };
+        state.t1 = {
+          esterificationDone: false,
+          esterificationRunning: false,
+          pumpOn: false,
+          stirrerOn: false,
+          temp: 28,
+          dosingPercent: 0,
+          timeElapsed: 0,
+          isRunning: false,
+          completed: false,
+          saponified: false,
+        };
+        state.sep1 = {
+          settled: false,
+          glycerolRemaining: 100,
+          biodieselLost: 0,
+          valveOpen: false,
+          completed: false,
+        };
+        state.t2 = {
+          temp: 35,
+          dosingPercent: 0,
+          timeElapsed: 0,
+          isRunning: false,
+          reactionDone: false,
+          glycerol2Remaining: 100,
+          completed: false,
+        };
+        state.purification = {
+          washCycle: 0,
+          washPhase: "idle",
+          currentPh: 10.5,
+          vacuumModeActive: false,
+          vacuumTemp: 30,
+          vacuumTime: 0,
+          vacuumRunning: false,
+          completed: false,
+        };
+        state.quizAnswers = { q1: null, q2: null, q3: null };
+        state.quizSubmitted = false;
+
+        const logBox = document.getElementById("observation-log");
+        if (logBox) {
+          logBox.innerHTML = `<div class="text-teal-700"><i class="fa-solid fa-angle-right mr-1"></i> Simulasi diatur ulang. Mulai kembali dari Tahap 0.</div>`;
+        }
+        renderStepper();
+        renderStepContent();
+        renderApparatus();
+        showToast("Simulasi praktikum telah diatur ulang.", "info");
+      }
+
+      // =========================================================================
+      // RENDER STEPPER HORIZONTAL
+      // =========================================================================
+      function renderStepper() {
+        const bar = document.getElementById("stepper-bar");
+        if (!bar) return;
+        const pct = Math.round(
+          (state.maxUnlockedStep / (STEPS.length - 1)) * 100,
+        );
+        const progText = document.getElementById("header-progress-text");
+        const progBar = document.getElementById("header-progress-bar");
+        if (progText) progText.textContent = `${pct}% Selesai`;
+        if (progBar) progBar.style.width = `${pct}%`;
+
+        bar.innerHTML = STEPS.map((step, idx) => {
+          const isActive = state.currentStep === step.id;
+          const isCompleted =
+            step.id < state.maxUnlockedStep ||
+            (step.id === 6 && state.quizSubmitted);
+          const isLocked = step.id > state.maxUnlockedStep;
+
+          let btnClass =
+            "bg-white border-slate-200 text-slate-500 hover:bg-slate-50";
+          let badgeHtml = `<span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold flex items-center justify-center">${step.id}</span>`;
+
+          if (isActive) {
+            btnClass = "bg-teal-700 border-teal-700 text-white shadow-sm";
+            badgeHtml = `<span class="w-5 h-5 rounded-full bg-white text-teal-800 text-[11px] font-bold flex items-center justify-center">${step.id}</span>`;
+          } else if (isCompleted) {
+            btnClass =
+              "bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100";
+            badgeHtml = `<span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] flex items-center justify-center"><i class="fa-solid fa-check"></i></span>`;
+          } else if (isLocked) {
+            btnClass =
+              "bg-slate-100/70 border-slate-200/70 text-slate-400 cursor-not-allowed";
+            badgeHtml = `<span class="w-5 h-5 rounded-full bg-slate-200/70 text-slate-400 text-[10px] flex items-center justify-center"><i class="fa-solid fa-lock"></i></span>`;
+          }
+
+          const connector =
+            idx < STEPS.length - 1
+              ? `<div class="w-4 h-px ${step.id < state.maxUnlockedStep ? "bg-emerald-400" : "bg-slate-200"} shrink-0"></div>`
+              : "";
+
+          return `
+            <button onclick="goToStep(${step.id})" ${isLocked ? "disabled" : ""}
+              class="px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-2 transition shrink-0 ${btnClass}">
+              ${badgeHtml}
+              <span>${step.short}</span>
+            </button>
+            ${connector}
+          `;
+        }).join("");
+      }
+
+      // =========================================================================
+      // RENDER VISUALISASI APARATUS SVG (KANAN STICKY) DENGAN ANIMASI GERAK AKTIF
+      // =========================================================================
+      function renderApparatus() {
+        const container = document.getElementById("apparatus-svg-container");
+        const stageLabel = document.getElementById("visual-stage-label");
+        const hudTemp = document.getElementById("hud-temp");
+        const hudMetric = document.getElementById("hud-metric");
+        const statusText = document.getElementById("reactor-status-text");
+        if (!container) return;
+
+        const step = state.currentStep;
+
+        // Mode Corong Pisah untuk Tahap 3, Tahap 4 (setelah reaksi 2), dan Tahap 5 (saat pencucian sebelum pengeringan di labu leher 3)
+        const showSeparatory =
+          step === 3 ||
+          (step === 4 && state.t2.reactionDone) ||
+          (step === 5 && !state.purification.vacuumModeActive);
+
+        if (showSeparatory) {
+          stageLabel.textContent =
+            step === 5
+              ? "Corong Pisah (Pencucian Uap Panas 50°C)"
+              : "Corong Pisah (Pemisahan Fasa)";
+          hudTemp.textContent = step === 5 ? "50°C" : "32°C";
+
+          let topColor = "#f59e0b";
+          let bottomColor = "#451a03";
+          let bottomHeight = 60;
+          let beakerFill = 0;
+          let isShaking = false;
+          let isFlowing = state.sep1.valveOpen;
+
+          if (step === 3) {
+            bottomHeight = Math.max(
+              0,
+              (state.sep1.glycerolRemaining / 100) * 62,
+            );
+            beakerFill = ((100 - state.sep1.glycerolRemaining) / 100) * 34;
+            hudMetric.textContent = `Gliserol ${state.sep1.glycerolRemaining}%`;
+            statusText.textContent = state.sep1.settled
+              ? "2 fasa terbentuk. Buka keran untuk mengeluarkan gliserol bawah, lalu segera tutup!"
+              : "Diamkan campuran di corong pisah hingga terpisah menjadi 2 lapisan.";
+          } else if (step === 4) {
+            bottomHeight = state.t2.completed ? 0 : 18;
+            beakerFill = state.t2.completed ? 16 : 0;
+            hudMetric.textContent = state.t2.completed
+              ? "Gliserol 0%"
+              : "Sisa Gliserol";
+            statusText.textContent = state.t2.completed
+              ? "Sisa gliserol tahap 2 terpisah. Biodiesel siap dicuci."
+              : "Keluarkan sedikit sisa gliserol tahap 2 melalui keran bawah.";
+          } else if (step === 5) {
+            isShaking = state.purification.washPhase === "shaking";
+            isFlowing = state.purification.washPhase === "draining";
+            topColor = "#fcd34d";
+            bottomColor =
+              state.purification.washCycle >= 2 ? "#bae6fd" : "#fef3c7";
+            bottomHeight = state.purification.washPhase === "idle" ? 0 : 46;
+            beakerFill = isFlowing
+              ? 28
+              : state.purification.washCycle > 0
+                ? 18
+                : 0;
+            hudMetric.textContent = `pH ${state.purification.currentPh.toFixed(1)}`;
+            statusText.textContent = isShaking
+              ? "Corong pisah dikocok perlahan dengan uap/air hangat 50°C untuk melarutkan sisa katalis."
+              : state.purification.washPhase === "shaken"
+                ? "Lapisan air cucian mengendap di bawah. Klik Keluarkan Air Cucian."
+                : `Pencucian siklus ${state.purification.washCycle}/3 (uap/air hangat 50°C). Target akhir air jernih pH 7,0.`;
+          }
+
+          const isWaving = (step === 3 && !state.sep1.settled) || isShaking;
+          const topStartY = 85;
+          const totalLiquidH = 115;
+          const bottomStartY = topStartY + (totalLiquidH - bottomHeight);
+
+          container.innerHTML = `
+            <svg viewBox="0 0 280 330" class="w-full h-auto">
+              <defs>
+                <clipPath id="funnelClip">
+                  <path d="M126,55 L154,55 L154,75 C192,95 192,145 147,202 L147,232 L133,232 L133,202 C88,145 88,95 126,75 Z" />
+                </clipPath>
+              </defs>
+
+              <!-- Statif & Ring Penyangga -->
+              <rect x="42" y="20" width="7" height="295" rx="3" fill="#64748b" />
+              <rect x="26" y="310" width="90" height="9" rx="4" fill="#475569" />
+              <rect x="49" y="132" width="136" height="6" rx="3" fill="#64748b" />
+
+              <!-- Grup Corong Pisah (Bergoyang saat Kocok Pencucian) -->
+              <g class="${isShaking ? "anim-funnel-shake" : ""}">
+                <!-- Cairan di dalam Corong Pisah -->
+                <g clip-path="url(#funnelClip)">
+                  <!-- Lapisan Atas: Biodiesel -->
+                  <rect x="80" y="${topStartY}" width="120" height="${totalLiquidH}" fill="${topColor}" opacity="0.9" class="${isWaving ? "anim-wave" : ""}" />
+                  <!-- Lapisan Bawah: Gliserol / Air Cucian -->
+                  ${bottomHeight > 0 ? `<rect x="80" y="${bottomStartY}" width="120" height="${bottomHeight + 35}" fill="${bottomColor}" opacity="0.95" class="${isWaving ? "anim-wave" : ""}" />` : ""}
+                  <!-- Garis Antarmuka Fasa -->
+                  ${bottomHeight > 0 ? `<line x1="85" y1="${bottomStartY}" x2="195" y2="${bottomStartY}" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.8" />` : ""}
+                </g>
+
+                <!-- Dinding Kaca Corong Pisah -->
+                <path d="M126,55 L154,55 L154,75 C192,95 192,145 147,202 L147,255 L133,255 L133,202 C88,145 88,95 126,75 Z"
+                      fill="none" stroke="#94a3b8" stroke-width="2.5" />
+                <!-- Tutup Atas -->
+                <rect x="122" y="42" width="36" height="13" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+
+                <!-- Keran Corong Pisah -->
+                <rect x="122" y="232" width="36" height="11" rx="3" fill="${isFlowing ? "#0d9488" : "#e11d48"}" />
+                <circle cx="140" cy="237.5" r="6" fill="#ffffff" stroke="#334155" stroke-width="1.5" />
+              </g>
+
+              <!-- Tetesan & Aliran Keluar Keran -->
+              ${
+                isFlowing
+                  ? `
+                <line x1="140" y1="255" x2="140" y2="298" stroke="${bottomColor}" stroke-width="3.5" stroke-linecap="round" />
+                <circle cx="140" cy="260" r="3" fill="${bottomColor}" class="anim-drip-fall" />
+              `
+                  : ""
+              }
+
+              <!-- Gelas Kimia Penampung Bawah -->
+              ${beakerFill > 0 ? `<rect x="115" y="${308 - beakerFill}" width="50" height="${beakerFill}" rx="3" fill="${bottomColor}" opacity="0.9" />` : ""}
+              <path d="M113,268 L113,305 Q113,310 118,310 L162,310 Q167,310 167,305 L167,268" fill="none" stroke="#94a3b8" stroke-width="2" />
+
+              <!-- Label Penjelasan Singkat -->
+              <text x="196" y="118" font-size="10" font-weight="600" fill="#b45309">Biodiesel (Atas)</text>
+              <text x="196" y="176" font-size="10" font-weight="600" fill="#475569">${step === 5 ? "Air Cucian" : "Gliserol (Bawah)"}</text>
+            </svg>
+          `;
+          return;
+        }
+
+        // Mode Reaktor Labu Leher Tiga + Kondensor Refluks + Hotplate Stirrer
+        let currentTemp = 28;
+        let isStirring = false;
+        let isBoiling = false;
+        let isPumpActive = false;
+        let liquidColor = "#f59e0b";
+        let isSaponified = false;
+        let isVacuumMode = step === 5 && state.purification.vacuumModeActive;
+
+        if (step === 0 || step === 1) {
+          stageLabel.textContent = "Rangkaian Labu Leher Tiga";
+          currentTemp = 28;
+          liquidColor = state.oilType === "high_ffa" ? "#92400e" : "#f59e0b";
+          hudMetric.textContent = `${state.oilVolume} mL`;
+          statusText.textContent =
+            step === 0
+              ? "Pastikan semua APD dan komponen alat terpasang sebelum memulai."
+              : `Sampel ${state.oilType === "high_ffa" ? "Minyak Jelantah (FFA > 3)" : "Minyak Sawit (FFA < 3)"} siap dihitung.`;
+        } else if (step === 2) {
+          stageLabel.textContent = state.t1.esterificationRunning
+            ? "Reaktor Pra-Esterifikasi H2SO4"
+            : "Reaktor Transesterifikasi 1 (80%)";
+          currentTemp = state.t1.temp;
+          isStirring =
+            state.t1.stirrerOn ||
+            state.t1.isRunning ||
+            state.t1.esterificationRunning;
+          isBoiling =
+            state.t1.isRunning ||
+            state.t1.esterificationRunning ||
+            currentTemp >= 55;
+          isPumpActive = state.t1.pumpOn;
+          isSaponified = state.t1.saponified;
+          liquidColor = isSaponified
+            ? "#e2e8f0"
+            : state.t1.completed
+              ? "#fbbf24"
+              : "#d97706";
+          hudMetric.textContent = `${state.t1.timeElapsed}/60 mnt`;
+          statusText.textContent = isSaponified
+            ? "TERJADI PENYABUNAN! FFA > 3 langsung diberi KOH. Klik Reset Tahap 2."
+            : state.t1.isRunning
+              ? "Reaksi Tahap 1 berlangsung pada suhu 60°C dengan refluks aktif."
+              : "Atur pompa kondensor, pengaduk, suhu 60°C, dan dosis metoksida 80%.";
+        } else if (step === 4) {
+          stageLabel.textContent = "Reaktor Transesterifikasi 2 (20%)";
+          currentTemp = state.t2.temp;
+          isStirring = state.t2.isRunning;
+          isBoiling = state.t2.isRunning || currentTemp >= 55;
+          isPumpActive = true;
+          liquidColor = "#fbbf24";
+          hudMetric.textContent = `${state.t2.timeElapsed}/60 mnt`;
+          statusText.textContent = state.t2.isRunning
+            ? "Reaksi Tahap 2 (20% metoksida segar) mendorong konversi > 98%."
+            : "Tambahkan sisa 20% metoksida segar untuk menuntaskan reaksi.";
+        } else if (isVacuumMode) {
+          stageLabel.textContent = "Labu Leher 3 (Pengeringan 100°C)";
+          currentTemp = state.purification.vacuumTemp;
+          isStirring = state.purification.vacuumRunning;
+          isBoiling = state.purification.vacuumRunning || currentTemp >= 85;
+          isPumpActive = false;
+          liquidColor = "#fde047";
+          hudMetric.textContent = `${state.purification.vacuumTime}/30 mnt`;
+          statusText.textContent =
+            "Pengeringan langsung di labu leher 3 (100°C) tanpa pompa air & kondensor agar uap air bebas menguap.";
+        } else if (step === 6) {
+          stageLabel.textContent = "Biodiesel (FAME) Murni SNI";
+          currentTemp = 29;
+          liquidColor = "#facc15";
+          hudMetric.textContent = "Rendemen >98%";
+          statusText.textContent =
+            "Biodiesel jernih telah memenuhi standar. Selesaikan evaluasi akhir.";
+        }
+
+        hudTemp.textContent = `${currentTemp}°C`;
+        // Saat pengeringan (isVacuumMode), sisakan labu leher 3 tanpa pompa air & kondensor
+        const showCondenser =
+          !isVacuumMode && (step === 0 ? state.equipment.condenserPump : true);
+        const showFlask = step === 0 ? state.equipment.threeNeckFlask : true;
+        const showHotplate =
+          step === 0 ? state.equipment.hotplateStirrer : true;
+        const showThermometer = step === 0 ? state.equipment.thermometer : true;
+
+        container.innerHTML = `
+          <svg viewBox="0 0 280 330" class="w-full h-auto">
+            <defs>
+              <clipPath id="flaskClip">
+                <circle cx="140" cy="212" r="46" />
+              </clipPath>
+            </defs>
+
+            <!-- Pompa Akuarium & Selang Sirkulasi Air (Kanan) -->
+            ${
+              showCondenser
+                ? `
+              <rect x="218" y="138" width="46" height="44" rx="8" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5" />
+              <rect x="229" y="152" width="24" height="18" rx="4" fill="#0284c7" />
+              <text x="241" y="193" font-size="9" font-weight="600" text-anchor="middle" fill="#0369a1">Pompa Air</text>
+
+              <!-- Selang Air Masuk (Bawah) & Keluar (Atas) -->
+              <path d="M229,162 L185,162 L162,135" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" class="${isPumpActive ? "anim-water" : ""}" />
+              <path d="M162,56 L195,56 L241,138" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" class="${isPumpActive ? "anim-water" : ""}" />
+
+              <!-- Kondensor Refluks Tengah -->
+              <rect x="128" y="34" width="24" height="114" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" />
+              <path d="M140,38 Q147,48 140,58 Q133,68 140,78 Q147,88 140,98 Q133,108 140,118 Q147,128 140,142"
+                    fill="none" stroke="${isPumpActive ? "#0284c7" : "#94a3b8"}" stroke-width="2.5" />
+              <text x="118" y="46" font-size="9" font-weight="600" text-anchor="end" fill="#64748b">Kondensor</text>
+
+              <!-- Tetesan Kondensasi Refluks Saat Pemanasan Aktif -->
+              ${
+                isBoiling && isPumpActive
+                  ? `
+                <circle cx="140" cy="116" r="2.6" fill="#38bdf8" class="anim-reflux-drip" />
+              `
+                  : ""
+              }
+            `
+                : ""
+            }
+
+            <!-- Labu Leher Tiga -->
+            ${
+              showFlask
+                ? `
+              <!-- Leher Tengah, Kiri, Kanan -->
+              <rect x="131" y="148" width="18" height="22" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" />
+              <path d="M106,184 L92,158 L104,152 L118,178" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" />
+              <path d="M174,184 L188,158 L176,152 L162,178" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" />
+
+              <!-- Termometer di Leher Kiri -->
+              ${
+                showThermometer
+                  ? `
+                <line x1="96" y1="142" x2="124" y2="215" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="124" cy="215" r="4" fill="#e11d48" />
+                <text x="86" y="140" font-size="9" font-weight="600" text-anchor="end" fill="#be123c">${currentTemp}°C</text>
+              `
+                  : ""
+              }
+
+              <!-- Cairan di dalam Labu -->
+              <g clip-path="url(#flaskClip)">
+                <rect x="90" y="${isSaponified ? "176" : "198"}" width="100" height="65" fill="${liquidColor}"
+                      class="${isSaponified ? "anim-foam" : isStirring ? "anim-wave" : ""}" />
+
+                <!-- Busa Sabun Jika Saponifikasi -->
+                ${
+                  isSaponified
+                    ? `
+                  <circle cx="118" cy="184" r="9" fill="#f8fafc" />
+                  <circle cx="136" cy="180" r="11" fill="#ffffff" />
+                  <circle cx="156" cy="185" r="9" fill="#f8fafc" />
+                  <text x="140" y="216" font-size="11" font-weight="800" text-anchor="middle" fill="#be123c">SABUN</text>
+                `
+                    : ""
+                }
+
+                <!-- Gelembung Reaksi & Uap Naik -->
+                ${
+                  isBoiling && !isSaponified
+                    ? `
+                  <circle cx="122" cy="236" r="3" fill="#ffffff" opacity="0.85" class="anim-bubble" />
+                  <circle cx="142" cy="240" r="3.5" fill="#ffffff" opacity="0.85" class="anim-bubble anim-bubble-d1" />
+                  <circle cx="158" cy="235" r="2.8" fill="#ffffff" opacity="0.85" class="anim-bubble anim-bubble-d2" />
+                  <circle cx="132" cy="238" r="2.4" fill="#ffffff" opacity="0.85" class="anim-bubble anim-bubble-d3" />
+                  <path d="M133,194 Q136,184 133,174" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.6" class="anim-vapor" />
+                  <path d="M147,194 Q150,184 147,174" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.6" class="anim-vapor anim-bubble-d1" />
+                `
+                    : ""
+                }
+
+                <!-- Magnetic Stirrer Bar -->
+                <rect x="129" y="246" width="22" height="5.5" rx="2.75" fill="#ffffff" stroke="#334155" stroke-width="1"
+                      class="${isStirring ? "anim-stirrer" : ""}" />
+              </g>
+
+              <!-- Uap Keluar Bebas dari Leher Labu saat Pengeringan 100°C -->
+              ${
+                isVacuumMode && isBoiling
+                  ? `
+                <path d="M140,144 Q145,130 140,116" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" class="anim-vapor" />
+                <path d="M184,150 Q189,136 184,122" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" class="anim-vapor anim-bubble-d1" />
+              `
+                  : ""
+              }
+
+              <!-- Dinding Bulat Labu Leher Tiga -->
+              <circle cx="140" cy="212" r="46" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+            `
+                : ""
+            }
+
+            <!-- Hotplate Stirrer (Bawah) -->
+            ${
+              showHotplate
+                ? `
+              <rect x="86" y="260" width="108" height="9" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" />
+              <path d="M78,269 L202,269 L210,308 L70,308 Z" fill="#1e293b" />
+              <rect x="88" y="278" width="42" height="18" rx="4" fill="#0f172a" />
+              <text x="109" y="290" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle" fill="#38bdf8">${currentTemp}°C</text>
+              <circle cx="156" cy="287" r="7" fill="${currentTemp > 30 ? "#f43f5e" : "#64748b"}" />
+              <circle cx="182" cy="287" r="7" fill="${isStirring ? "#10b981" : "#64748b"}" />
+            `
+                : ""
+            }
+          </svg>
+        `;
+      }
+
+      // =========================================================================
+      // RENDER KONTEN MASING-MASING TAHAP (KOLOM KIRI 7 KOLOM)
+      // =========================================================================
+      function renderStepContent() {
+        const panel = document.getElementById("step-content-panel");
+        if (!panel) return;
+        const step = state.currentStep;
+
+        if (step === 0) renderStep0(panel);
+        else if (step === 1) renderStep1(panel);
+        else if (step === 2) renderStep2(panel);
+        else if (step === 3) renderStep3(panel);
+        else if (step === 4) renderStep4(panel);
+        else if (step === 5) renderStep5(panel);
+        else if (step === 6) renderStep6(panel);
+      }
+
+      // -------------------------------------------------------------------------
+      // TAHAP 0: PERSIAPAN K3 (APD) & RANGKAIAN ALAT LABORATORIUM
+      // -------------------------------------------------------------------------
+      function renderStep0(panel) {
+        const apdList = [
+          {
+            key: "labCoat",
+            label: "Jas Laboratorium",
+            desc: "Melindungi tubuh dari percikan reagen kimia",
+            icon: "fa-user-doctor",
+          },
+          {
+            key: "gloves",
+            label: "Sarung Tangan Nitril",
+            desc: "Wajib untuk menangani KOH korosif & H2SO4",
+            icon: "fa-hands-bubbles",
+          },
+          {
+            key: "goggles",
+            label: "Kacamata Safety",
+            desc: "Melindungi mata dari uap metanol & basa kuat",
+            icon: "fa-glasses",
+          },
+          {
+            key: "mask",
+            label: "Masker Respirator",
+            desc: "Mencegah inhalasi uap metanol beracun",
+            icon: "fa-head-side-mask",
+          },
+        ];
+
+        const eqList = [
+          {
+            key: "threeNeckFlask",
+            label: "Labu Leher Tiga (250 mL)",
+            desc: "Reaktor utama esterifikasi & transesterifikasi",
+            icon: "fa-flask",
+          },
+          {
+            key: "condenserPump",
+            label: "Kondensor Refluks & Pompa Air",
+            desc: "Mendinginkan uap metanol agar kembali ke labu",
+            icon: "fa-water",
+          },
+          {
+            key: "hotplateStirrer",
+            label: "Hotplate Magnetic Stirrer",
+            desc: "Pemanas terkontrol 60°C dan pengaduk magnetik",
+            icon: "fa-fire-burner",
+          },
+          {
+            key: "thermometer",
+            label: "Termometer Alkohol/Digital",
+            desc: "Memantau suhu reaksi agar tidak melewati 64,7°C",
+            icon: "fa-temperature-half",
+          },
+          {
+            key: "separatoryFunnel",
+            label: "Corong Pisah & Statif",
+            desc: "Memisahkan fasa atas biodiesel & bawah gliserol",
+            icon: "fa-filter",
+          },
+        ];
+
+        const allApdReady = Object.values(state.apd).every(Boolean);
+        const allEqReady = Object.values(state.equipment).every(Boolean);
+        const canProceed = allApdReady && allEqReady;
+
+        panel.innerHTML = `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Tahap 0 dari 6</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Keselamatan Kerja (K3) & Rangkaian Alat</h2>
+              <p class="text-sm text-slate-600 mt-1">
+                Metanol bersifat <strong>beracun dan mudah terbakar</strong>, sedangkan KOH bersifat <strong>korosif</strong>. Lengkapi APD dan rangkai peralatan lab sebelum memulai praktikum.
+              </p>
+            </div>
+
+            <!-- Bagian A: Checklist APD -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                  <i class="fa-solid fa-shield-halved text-teal-700"></i> 1. Alat Pelindung Diri (APD) Wajib
+                </h3>
+                <span class="text-xs font-semibold ${allApdReady ? "text-emerald-600" : "text-slate-400"}">
+                  ${Object.values(state.apd).filter(Boolean).length}/4 Terpasang
+                </span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${apdList
+                  .map((item) => {
+                    const active = state.apd[item.key];
+                    return `
+                    <button onclick="toggleApd('${item.key}')"
+                      class="p-3.5 rounded-xl border text-left transition flex items-start gap-3 ${active ? "bg-teal-50/70 border-teal-600 text-teal-950" : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"}">
+                      <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${active ? "bg-teal-700 text-white" : "bg-slate-100 text-slate-500"}">
+                        <i class="fa-solid ${item.icon}"></i>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <div class="text-xs font-bold flex items-center justify-between gap-1">
+                          <span>${item.label}</span>
+                          <i class="fa-solid ${active ? "fa-circle-check text-teal-700" : "fa-circle text-slate-200"}"></i>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${item.desc}</p>
+                      </div>
+                    </button>
+                  `;
+                  })
+                  .join("")}
+              </div>
+            </div>
+
+            <!-- Bagian B: Rangkaian Peralatan Lab -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                  <i class="fa-solid fa-screwdriver-wrench text-teal-700"></i> 2. Rangkaian Alat Skala Laboratorium
+                </h3>
+                <span class="text-xs font-semibold ${allEqReady ? "text-emerald-600" : "text-slate-400"}">
+                  ${Object.values(state.equipment).filter(Boolean).length}/5 Terpasang
+                </span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${eqList
+                  .map((item) => {
+                    const active = state.equipment[item.key];
+                    return `
+                    <button onclick="toggleEquipment('${item.key}')"
+                      class="p-3.5 rounded-xl border text-left transition flex items-start gap-3 ${active ? "bg-emerald-50/70 border-emerald-600 text-emerald-950" : "bg-white border-slate-200 hover:border-slate-300 text-slate-700"}">
+                      <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${active ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-500"}">
+                        <i class="fa-solid ${item.icon}"></i>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <div class="text-xs font-bold flex items-center justify-between gap-1">
+                          <span>${item.label}</span>
+                          <i class="fa-solid ${active ? "fa-circle-check text-emerald-600" : "fa-circle text-slate-200"}"></i>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${item.desc}</p>
+                      </div>
+                    </button>
+                  `;
+                  })
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
+              <button onclick="quickEquipAll()" class="text-xs font-semibold text-slate-500 hover:text-teal-700 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-bolt"></i> Pasang Semua Cepat
+              </button>
+              <button onclick="unlockAndNext(1)" ${!canProceed ? "disabled" : ""}
+                class="px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 ${canProceed ? "bg-teal-700 hover:bg-teal-800 text-white shadow-sm" : "bg-slate-200 text-slate-400 cursor-not-allowed"}">
+                <span>Lanjut ke Karakterisasi Minyak</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      window.toggleApd = function (key) {
+        state.apd[key] = !state.apd[key];
+        renderStepContent();
+        renderApparatus();
+      };
+
+      window.toggleEquipment = function (key) {
+        state.equipment[key] = !state.equipment[key];
+        renderStepContent();
+        renderApparatus();
+      };
+
+      window.quickEquipAll = function () {
+        Object.keys(state.apd).forEach((k) => (state.apd[k] = true));
+        Object.keys(state.equipment).forEach(
+          (k) => (state.equipment[k] = true),
+        );
+        addLog("Seluruh APD dan rangkaian labu leher tiga terpasang lengkap.");
+        renderStepContent();
+        renderApparatus();
+      };
+
+      // -------------------------------------------------------------------------
+      // TAHAP 1: UJI ANGKA ASAM (FFA) & KALKULATOR STOIKIOMETRI MODUL
+      // -------------------------------------------------------------------------
+      function renderStep1(panel) {
+        const calc = getStoichiometry();
+        const inp = state.studentInputs;
+
+        panel.innerHTML = `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Tahap 1 dari 6</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Uji Angka Asam & Perhitungan Reaktan</h2>
+              <p class="text-sm text-slate-600 mt-1">
+                Tentukan jenis sampel minyak dan hitung kebutuhan Metanol (15%) serta KOH (1,5%) untuk pembagian <strong>80% Tahap 1</strong> dan <strong>20% Tahap 2</strong>.
+              </p>
+            </div>
+
+            <!-- Pilihan Sampel Bahan Baku -->
+            <div>
+              <label class="block text-xs font-bold text-slate-800 mb-2.5">1. Pilih Sampel Minyak & Hasil Uji Angka Asam</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="selectOilType('low_ffa')"
+                  class="p-4 rounded-xl border text-left transition ${state.oilType === "low_ffa" ? "bg-teal-50/70 border-teal-600" : "bg-white border-slate-200 hover:border-slate-300"}">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-bold text-slate-900">Minyak Sawit / Jelantah Bersih</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">&lt; 3 mg KOH/g</span>
+                  </div>
+                  <p class="text-xs text-slate-600 leading-relaxed">Angka asam rendah. Dapat langsung masuk ke <strong>Transesterifikasi 2 Tahap</strong> tanpa esterifikasi asam.</p>
+                </button>
+
+                <button onclick="selectOilType('high_ffa')"
+                  class="p-4 rounded-xl border text-left transition ${state.oilType === "high_ffa" ? "bg-amber-50/80 border-amber-500" : "bg-white border-slate-200 hover:border-slate-300"}">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-bold text-slate-900">Minyak Jelantah Tinggi FFA</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900">&gt; 3 mg KOH/g</span>
+                  </div>
+                  <p class="text-xs text-slate-600 leading-relaxed">Angka asam tinggi (6,2 mg KOH/g). <strong>Wajib Pra-Esterifikasi H2SO4</strong> dulu agar tidak menjadi sabun.</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Parameter Volume & Densitas (Default Soal Diskusi PDF: 500 mL & 0.9 gr/mL) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Volume Minyak (mL)</label>
+                <input type="number" id="inp-vol" value="${state.oilVolume}" min="100" max="2000" step="50"
+                  onchange="updateOilParams()"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-600" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Massa Jenis Minyak (gr/mL)</label>
+                <input type="number" id="inp-dens" value="${state.oilDensity}" min="0.80" max="0.98" step="0.01"
+                  onchange="updateOilParams()"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-600" />
+              </div>
+            </div>
+
+            <!-- Lembar Kerja Stoikiometri -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-slate-800">2. Lembar Hitungan Reaktan (Sesuai Rumus Modul)</label>
+                <button onclick="autoFillStoichiometry()" class="text-xs font-semibold text-teal-700 hover:underline flex items-center gap-1">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Hitung Otomatis
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Bobot Minyak (gr)</label>
+                  <input type="number" step="0.01" id="st-oil-mass" value="${inp.oilMass}" placeholder="${calc.oilMass}"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Total Metanol 15% (gr)</label>
+                  <input type="number" step="0.01" id="st-tot-meth" value="${inp.totalMethanol}" placeholder="${calc.totalMethanol}"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Total KOH 1,5% (gr)</label>
+                  <input type="number" step="0.001" id="st-tot-koh" value="${inp.totalKoh}" placeholder="${calc.totalKoh}"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                <div>
+                  <label class="block text-[11px] font-semibold text-teal-800 mb-1">Metanol T1 (80%)</label>
+                  <input type="number" step="0.01" id="st-m1" value="${inp.meth1}" placeholder="${calc.meth1}"
+                    class="w-full px-3 py-2 rounded-xl border border-teal-200 bg-teal-50/40 text-sm font-mono" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-teal-800 mb-1">KOH T1 (80%)</label>
+                  <input type="number" step="0.001" id="st-k1" value="${inp.koh1}" placeholder="${calc.koh1}"
+                    class="w-full px-3 py-2 rounded-xl border border-teal-200 bg-teal-50/40 text-sm font-mono" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-indigo-800 mb-1">Metanol T2 (20%)</label>
+                  <input type="number" step="0.01" id="st-m2" value="${inp.meth2}" placeholder="${calc.meth2}"
+                    class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50/40 text-sm font-mono" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-indigo-800 mb-1">KOH T2 (20%)</label>
+                  <input type="number" step="0.001" id="st-k2" value="${inp.koh2}" placeholder="${calc.koh2}"
+                    class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50/40 text-sm font-mono" />
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button onclick="goToStep(0)" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+              </button>
+              <button onclick="verifyStoichiometryAndNext()" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition flex items-center gap-2">
+                <span>Validasi & Masuk Reaktor</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      window.selectOilType = function (type) {
+        state.oilType = type;
+        state.t1.esterificationDone = false;
+        state.t1.saponified = false;
+        addLog(
+          `Sampel dipilih: ${type === "high_ffa" ? "Minyak Jelantah (Angka asam > 3 mg KOH/g)" : "Minyak Sawit (Angka asam < 3 mg KOH/g)"}.`,
+        );
+        renderStepContent();
+        renderApparatus();
+      };
+
+      window.updateOilParams = function () {
+        const v = parseFloat(document.getElementById("inp-vol").value);
+        const d = parseFloat(document.getElementById("inp-dens").value);
+        if (v > 0) state.oilVolume = v;
+        if (d > 0) state.oilDensity = d;
+        state.stoichiometryVerified = false;
+        renderStepContent();
+        renderApparatus();
+      };
+
+      window.autoFillStoichiometry = function () {
+        const c = getStoichiometry();
+        state.studentInputs = {
+          oilMass: c.oilMass,
+          totalMethanol: c.totalMethanol,
+          totalKoh: c.totalKoh,
+          meth1: c.meth1,
+          koh1: c.koh1,
+          meth2: c.meth2,
+          koh2: c.koh2,
+        };
+        renderStepContent();
+        showToast(
+          "Perhitungan stoikiometri otomatis terisi sesuai rumus modul.",
+          "info",
+        );
+      };
+
+      window.verifyStoichiometryAndNext = function () {
+        const c = getStoichiometry();
+        const vOil = parseFloat(document.getElementById("st-oil-mass").value);
+        const vMeth = parseFloat(document.getElementById("st-tot-meth").value);
+        const vKoh = parseFloat(document.getElementById("st-tot-koh").value);
+        const vM1 = parseFloat(document.getElementById("st-m1").value);
+        const vK1 = parseFloat(document.getElementById("st-k1").value);
+        const vM2 = parseFloat(document.getElementById("st-m2").value);
+        const vK2 = parseFloat(document.getElementById("st-k2").value);
+
+        state.studentInputs = {
+          oilMass: vOil,
+          totalMethanol: vMeth,
+          totalKoh: vKoh,
+          meth1: vM1,
+          koh1: vK1,
+          meth2: vM2,
+          koh2: vK2,
+        };
+
+        const closeEnough = (a, b) => !isNaN(a) && Math.abs(a - b) <= 0.15;
+        if (
+          closeEnough(vOil, c.oilMass) &&
+          closeEnough(vMeth, c.totalMethanol) &&
+          closeEnough(vKoh, c.totalKoh) &&
+          closeEnough(vM1, c.meth1) &&
+          closeEnough(vK1, c.koh1) &&
+          closeEnough(vM2, c.meth2) &&
+          closeEnough(vK2, c.koh2)
+        ) {
+          state.stoichiometryVerified = true;
+          addLog(
+            `Stoikiometri tervalidasi: Minyak ${c.oilMass} gr, Metanol T1 ${c.meth1} gr, KOH T1 ${c.koh1} gr.`,
+          );
+          showToast("Perhitungan tepat! Lanjut ke Reaktor Tahap 1.", "success");
+          unlockAndNext(2);
+        } else {
+          showToast(
+            "Angka perhitungan belum sesuai rumus modul (Metanol 15%, KOH 1,5%, rasio 80%:20%). Gunakan tombol Hitung Otomatis jika perlu.",
+            "error",
+          );
+        }
+      };
+
+      // -------------------------------------------------------------------------
+      // TAHAP 2: REAKSI TAHAP 1 (PRA-ESTERIFIKASI H2SO4 + TRANSESTERIFIKASI 1 80%)
+      // -------------------------------------------------------------------------
+      function renderStep2(panel) {
+        const calc = getStoichiometry();
+        const needsEsterification =
+          state.oilType === "high_ffa" && !state.t1.esterificationDone;
+
+        panel.innerHTML = `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Tahap 2 dari 6</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Reaktor Transesterifikasi Tahap 1 (80% Metoksida)</h2>
+              <p class="text-sm text-slate-600 mt-1">
+                Panaskan minyak hingga <strong>60°C</strong> dengan kondensor aktif, masukkan <strong>80% katalis metoksida</strong> (${calc.meth1} gr metanol + ${calc.koh1} gr KOH), dan pertahankan selama <strong>60 menit</strong>.
+              </p>
+            </div>
+
+            ${
+              state.oilType === "high_ffa"
+                ? `
+              <div class="p-4 rounded-xl border ${state.t1.esterificationDone ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-amber-50 border-amber-300 text-amber-950"}">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="text-xs leading-relaxed">
+                    <div class="font-bold flex items-center gap-1.5 mb-1">
+                      <i class="fa-solid ${state.t1.esterificationDone ? "fa-circle-check text-emerald-600" : "fa-triangle-exclamation text-amber-600"}"></i>
+                      <span>${state.t1.esterificationDone ? "Pra-Esterifikasi Asam (H2SO4) Selesai — Angka Asam < 3 mg KOH/g" : "Peringatan FFA Tinggi (> 3 mg KOH/g)"}</span>
+                    </div>
+                    <p>${
+                      state.t1.esterificationDone
+                        ? "Asam lemak bebas telah dikonversi menjadi ester. Katalis basa KOH kini aman dimasukkan."
+                        : "Wajib lakukan reaksi esterifikasi dengan metanol + katalis asam H2SO4 terlebih dahulu agar KOH tidak membentuk sabun!"
+                    }</p>
+                  </div>
+                  ${
+                    !state.t1.esterificationDone
+                      ? `
+                    <button onclick="runPreEsterification()" ${state.t1.esterificationRunning ? "disabled" : ""}
+                      class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shrink-0 transition">
+                      <i class="fa-solid fa-flask mr-1"></i> ${state.t1.esterificationRunning ? "Esterifikasi Berjalan..." : "Jalankan Esterifikasi H2SO4"}
+                    </button>
+                  `
+                      : ""
+                  }
+                </div>
+              </div>
+            `
+                : ""
+            }
+
+            ${
+              state.t1.saponified
+                ? `
+              <div class="p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 space-y-3">
+                <div class="text-sm font-bold flex items-center gap-2">
+                  <i class="fa-solid fa-triangle-exclamation text-rose-600"></i>
+                  <span>Gagal Reaksi: Terjadi Penyabunan (Saponifikasi)!</span>
+                </div>
+                <p class="text-xs leading-relaxed">
+                  Anda menambahkan katalis basa KOH secara langsung pada minyak jelantah yang angka asamnya &gt; 3 mg KOH/g tanpa pra-esterifikasi H2SO4.
+                </p>
+                <button onclick="resetStage2()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">
+                  <i class="fa-solid fa-rotate-left mr-1"></i> Ulangi Tahap 2
+                </button>
+              </div>
+            `
+                : `
+              <!-- Panel Kontrol Reaktor -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button onclick="toggleT1Pump()"
+                  class="p-3.5 rounded-xl border text-left transition flex items-center justify-between ${state.t1.pumpOn ? "bg-sky-50 border-sky-500 text-sky-950" : "bg-white border-slate-200 text-slate-700"}">
+                  <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-water text-sky-600 text-base"></i>
+                    <div>
+                      <div class="text-xs font-bold">Pompa Air Kondensor</div>
+                      <div class="text-[11px] text-slate-500">Mencegah penguapan metanol</div>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${state.t1.pumpOn ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-500"}">
+                    ${state.t1.pumpOn ? "ON" : "OFF"}
+                  </span>
+                </button>
+
+                <button onclick="toggleT1Stirrer()"
+                  class="p-3.5 rounded-xl border text-left transition flex items-center justify-between ${state.t1.stirrerOn ? "bg-emerald-50 border-emerald-500 text-emerald-950" : "bg-white border-slate-200 text-slate-700"}">
+                  <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-arrows-rotate text-emerald-600 text-base"></i>
+                    <div>
+                      <div class="text-xs font-bold">Magnetic Stirrer</div>
+                      <div class="text-[11px] text-slate-500">Homogenisasi minyak & metoksida</div>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${state.t1.stirrerOn ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-500"}">
+                    ${state.t1.stirrerOn ? "ON" : "OFF"}
+                  </span>
+                </button>
+              </div>
+
+              <!-- Slider Suhu & Dosis Metoksida 80% -->
+              <div class="space-y-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span class="text-slate-700">Suhu Pemanas Hotplate (Target: 60°C)</span>
+                    <span class="font-mono ${state.t1.temp >= 58 && state.t1.temp <= 62 ? "text-emerald-700" : "text-amber-700"}">${state.t1.temp}°C</span>
+                  </div>
+                  <input type="range" min="28" max="75" value="${state.t1.temp}" oninput="setT1Temp(this.value)"
+                    class="w-full accent-teal-700 cursor-pointer" />
+                  <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
+                    <span>28°C (Ruang)</span>
+                    <span class="text-teal-700 font-semibold">60°C (Optimal)</span>
+                    <span class="text-rose-600">&gt;64,7°C (Metanol Mendidih)</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span class="text-slate-700">Penambahan Katalis Metoksida Tahap 1 (Target: 80%)</span>
+                    <span class="font-mono text-teal-700">${state.t1.dosingPercent}% (${((calc.meth1 * state.t1.dosingPercent) / 80).toFixed(1)} gr metanol)</span>
+                  </div>
+                  <input type="range" min="0" max="100" step="10" value="${state.t1.dosingPercent}" oninput="setT1Dosing(this.value)"
+                    class="w-full accent-teal-700 cursor-pointer" />
+                </div>
+              </div>
+
+              <!-- Progress Waktu Reaksi 1 Jam -->
+              <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-800">Waktu Reaksi Transesterifikasi 1 (Target: 60 Menit)</span>
+                  <span class="text-xs font-mono font-bold text-teal-700">${state.t1.timeElapsed} / 60 Menit</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="bg-teal-600 h-full transition-all duration-200" style="width: ${(state.t1.timeElapsed / 60) * 100}%"></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                  <button onclick="startT1Reaction()" ${state.t1.isRunning || state.t1.completed ? "disabled" : ""}
+                    class="px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 ${state.t1.completed ? "bg-emerald-100 text-emerald-800" : "bg-teal-700 hover:bg-teal-800 text-white"}">
+                    <i class="fa-solid ${state.t1.completed ? "fa-check" : "fa-play"}"></i>
+                    <span>${state.t1.completed ? "Reaksi Tahap 1 Selesai (Konversi ~88%)" : state.t1.isRunning ? "Reaksi Berlangsung..." : "Mulai Reaksi Tahap 1"}</span>
+                  </button>
+                  ${needsEsterification ? `<span class="text-[11px] text-amber-700 font-medium">Catatan: Jalankan Esterifikasi H2SO4 dulu!</span>` : ""}
+                </div>
+              </div>
+            `
+            }
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button onclick="goToStep(1)" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+              </button>
+              <button onclick="unlockAndNext(3)" ${!state.t1.completed ? "disabled" : ""}
+                class="px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 ${state.t1.completed ? "bg-teal-700 hover:bg-teal-800 text-white" : "bg-slate-200 text-slate-400 cursor-not-allowed"}">
+                <span>Pindahkan ke Corong Pisah</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      window.runPreEsterification = function () {
+        state.t1.esterificationRunning = true;
+        state.t1.temp = 60;
+        state.t1.pumpOn = true;
+        state.t1.stirrerOn = true;
+        renderStepContent();
+        renderApparatus();
+        addLog("Menjalankan pra-esterifikasi katalis asam H2SO4 pada 60°C...");
+
+        setTimeout(() => {
+          state.t1.esterificationRunning = false;
+          state.t1.esterificationDone = true;
+          addLog(
+            "Pra-esterifikasi H2SO4 selesai. Angka asam turun menjadi < 3 mg KOH/g.",
+          );
+          showToast(
+            "Pra-esterifikasi H2SO4 selesai! Aman menambahkan katalis KOH.",
+            "success",
+          );
+          renderStepContent();
+          renderApparatus();
+        }, 2200);
+      };
+
+      window.resetStage2 = function () {
+        state.t1.saponified = false;
+        state.t1.dosingPercent = 0;
+        state.t1.timeElapsed = 0;
+        renderStepContent();
+        renderApparatus();
+      };
+
+      window.toggleT1Pump = function () {
+        state.t1.pumpOn = !state.t1.pumpOn;
+        renderStepContent();
+        renderApparatus();
+      };
+
+      window.toggleT1Stirrer = function () {
+        state.t1.stirrerOn = !state.t1.stirrerOn;
+        renderStepContent();
+        renderApparatus();
+      };
+
+      window.setT1Temp = function (val) {
+        state.t1.temp = parseInt(val, 10);
+        renderStepContent();
+        renderApparatus();
+      };
+
+      window.setT1Dosing = function (val) {
+        state.t1.dosingPercent = parseInt(val, 10);
+        renderStepContent();
+        renderApparatus();
+      };
+
+      window.startT1Reaction = function () {
+        if (
+          state.oilType === "high_ffa" &&
+          !state.t1.esterificationDone &&
+          state.t1.dosingPercent > 0
+        ) {
+          state.t1.saponified = true;
+          addLog(
+            "BAHAYA: Terjadi saponifikasi (penyabunan) karena FFA > 3 langsung diberi KOH!",
+          );
+          showToast(
+            "Terjadi penyabunan! Jalankan Pra-Esterifikasi H2SO4 terlebih dahulu.",
+            "error",
+          );
+          renderStepContent();
+          renderApparatus();
+          return;
+        }
+
+        if (!state.t1.pumpOn || !state.t1.stirrerOn) {
+          showToast(
+            "Nyalakan pompa air kondensor dan magnetic stirrer terlebih dahulu.",
+            "warning",
+          );
+          return;
+        }
+        if (state.t1.temp < 58 || state.t1.temp > 62) {
+          showToast(
+            "Atur suhu reaksi tepat di kisaran 60°C (58–62°C).",
+            "warning",
+          );
+          return;
+        }
+        if (state.t1.dosingPercent !== 80) {
+          showToast(
+            "Sesuai prosedur modul, masukkan tepat 80% katalis metoksida pada Tahap 1.",
+            "warning",
+          );
+          return;
+        }
+
+        state.t1.isRunning = true;
+        addLog(
+          "Memulai Transesterifikasi Tahap 1 (80% metoksida, suhu 60°C, 60 menit).",
+        );
+        renderStepContent();
+        renderApparatus();
+
+        timerInterval = setInterval(() => {
+          state.t1.timeElapsed += 5;
+          if (state.t1.timeElapsed >= 60) {
+            state.t1.timeElapsed = 60;
+            state.t1.isRunning = false;
+            state.t1.completed = true;
+            clearIntervals();
+            addLog(
+              "Transesterifikasi Tahap 1 selesai (konversi ~88%). Siap dipisahkan di corong pisah.",
+            );
+            showToast(
+              "Reaksi Tahap 1 selesai! Lanjutkan pemisahan gliserol.",
+              "success",
+            );
+          }
+          renderStepContent();
+          renderApparatus();
+        }, 220);
+      };
+
+      // -------------------------------------------------------------------------
+      // TAHAP 3: PEMISAHAN GLISEROL TAHAP 1 DI CORONG PISAH
+      // -------------------------------------------------------------------------
+      function renderStep3(panel) {
+        panel.innerHTML = `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Tahap 3 dari 6</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Pemisahan Gliserol Tahap 1 (Corong Pisah)</h2>
+              <p class="text-sm text-slate-600 mt-1">
+                Gliserol memiliki massa jenis lebih besar sehingga mengendap di lapisan bawah. Pisahkan gliserol agar tidak menghambat kesetimbangan reaksi tahap 2.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800">1. Pengendapan Campuran</span>
+                <button onclick="settleFunnel1()" ${state.sep1.settled ? "disabled" : ""}
+                  class="px-4 py-2 rounded-xl text-xs font-semibold transition ${state.sep1.settled ? "bg-emerald-100 text-emerald-800" : "bg-teal-700 hover:bg-teal-800 text-white"}">
+                  <i class="fa-solid ${state.sep1.settled ? "fa-check" : "fa-hourglass-half"} mr-1"></i>
+                  ${state.sep1.settled ? "2 Fasa Terbentuk Jelas" : "Diamkan Hingga Terbentuk 2 Fasa"}
+                </button>
+              </div>
+
+              <div class="pt-3 border-t border-slate-200 space-y-3">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span class="text-slate-800">2. Kontrol Keran Corong Pisah</span>
+                  <span class="font-mono text-amber-800">Sisa Gliserol Bawah: ${state.sep1.glycerolRemaining}%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="bg-amber-900 h-full transition-all duration-150" style="width: ${state.sep1.glycerolRemaining}%"></div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                  <button onclick="toggleFunnelValve()" ${!state.sep1.settled || state.sep1.completed ? "disabled" : ""}
+                    class="px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-2 ${
+                      !state.sep1.settled
+                        ? "bg-slate-200 text-slate-400 cursor-not-allowed"
+                        : state.sep1.valveOpen
+                          ? "bg-rose-600 hover:bg-rose-700 text-white"
+                          : "bg-teal-700 hover:bg-teal-800 text-white"
+                    }">
+                    <i class="fa-solid ${state.sep1.valveOpen ? "fa-hand" : "fa-faucet-drip"}"></i>
+                    <span>${state.sep1.valveOpen ? "TUTUP KERAN SEKARANG" : "Buka Keran Gliserol"}</span>
+                  </button>
+
+                  <button onclick="resetFunnel1()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> Ulangi Pemisahan
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button onclick="goToStep(2)" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+              </button>
+              <button onclick="unlockAndNext(4)" ${!state.sep1.completed ? "disabled" : ""}
+                class="px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 ${state.sep1.completed ? "bg-teal-700 hover:bg-teal-800 text-white" : "bg-slate-200 text-slate-400 cursor-not-allowed"}">
+                <span>Lanjut Transesterifikasi Tahap 2</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      window.settleFunnel1 = function () {
+        state.sep1.settled = true;
+        addLog(
+          "Campuran di corong pisah didiamkan: terbentuk 2 fasa (biodiesel atas, gliserol bawah).",
+        );
+        renderStepContent();
+        renderApparatus();
+      };
+
+      window.resetFunnel1 = function () {
+        clearIntervals();
+        state.sep1 = {
+          settled: true,
+          glycerolRemaining: 100,
+          biodieselLost: 0,
+          valveOpen: false,
+          completed: false,
+        };
+        renderStepContent();
+        renderApparatus();
+      };
+
+      window.toggleFunnelValve = function () {
+        if (state.sep1.valveOpen) {
+          // Menutup keran
+          clearIntervals();
+          state.sep1.valveOpen = false;
+          if (state.sep1.glycerolRemaining <= 10) {
+            state.sep1.completed = true;
+            addLog(
+              `Gliserol Tahap 1 berhasil dipisahkan (sisa ${state.sep1.glycerolRemaining}%).`,
+            );
+            showToast(
+              "Gliserol Tahap 1 terpisah sempurna! Lanjut ke Tahap 2.",
+              "success",
+            );
+          } else {
+            showToast(
+              `Keran ditutup saat gliserol masih ${state.sep1.glycerolRemaining}%. Buka lagi hingga mendekati 0%.`,
+              "warning",
+            );
+          }
+          renderStepContent();
+          renderApparatus();
+        } else {
+          // Membuka keran
+          state.sep1.valveOpen = true;
+          renderStepContent();
+          renderApparatus();
+          valveInterval = setInterval(() => {
+            if (state.sep1.glycerolRemaining > 0) {
+              state.sep1.glycerolRemaining = Math.max(
+                0,
+                state.sep1.glycerolRemaining - 10,
+              );
+            } else {
+              state.sep1.biodieselLost += 5;
+              if (state.sep1.biodieselLost >= 15) {
+                clearIntervals();
+                state.sep1.valveOpen = false;
+                showToast(
+                  "Terlalu banyak biodiesel ikut terbuang! Klik Ulangi Pemisahan dan tutup tepat saat gliserol habis.",
+                  "error",
+                );
+              }
+            }
+            renderStepContent();
+            renderApparatus();
+          }, 250);
+        }
+      };
+
+      // -------------------------------------------------------------------------
+      // TAHAP 4: TRANSESTERIFIKASI TAHAP 2 (20% METOKSIDA SEGAR) & PEMISAHAN 2
+      // -------------------------------------------------------------------------
+      function renderStep4(panel) {
+        const calc = getStoichiometry();
+
+        panel.innerHTML = `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Tahap 4 dari 6</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Transesterifikasi Tahap 2 (Sisa 20% Metoksida)</h2>
+              <p class="text-sm text-slate-600 mt-1">
+                Panaskan kembali fasa biodiesel ke <strong>60°C</strong>, tambahkan sisa <strong>20% katalis metoksida segar</strong> (${calc.meth2} gr metanol + ${calc.koh2} gr KOH), dan reaksikan selama <strong>60 menit</strong> untuk mendorong konversi <strong>&gt; 98%</strong>.
+              </p>
+            </div>
+
+            <div class="space-y-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-slate-700">Suhu Reaktor Tahap 2 (Target: 60°C)</span>
+                  <span class="font-mono text-teal-700">${state.t2.temp}°C</span>
+                </div>
+                <input type="range" min="30" max="70" value="${state.t2.temp}" oninput="setT2Temp(this.value)"
+                  class="w-full accent-teal-700 cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-slate-700">Dosis Katalis Metoksida Tahap 2 (Target: 20%)</span>
+                  <span class="font-mono text-indigo-700">${state.t2.dosingPercent}% (${((calc.meth2 * state.t2.dosingPercent) / 20).toFixed(2)} gr metanol)</span>
+                </div>
+                <input type="range" min="0" max="40" step="5" value="${state.t2.dosingPercent}" oninput="setT2Dosing(this.value)"
+                  class="w-full accent-indigo-600 cursor-pointer" />
+              </div>
+
+              <div class="pt-2">
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-slate-800">Waktu Reaksi Tahap 2 (Target: 60 Menit)</span>
+                  <span class="font-mono text-teal-700">${state.t2.timeElapsed} / 60 Menit</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-3">
+                  <div class="bg-indigo-600 h-full transition-all duration-200" style="width: ${(state.t2.timeElapsed / 60) * 100}%"></div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                  <button onclick="startT2Reaction()" ${state.t2.isRunning || state.t2.reactionDone ? "disabled" : ""}
+                    class="px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 ${state.t2.reactionDone ? "bg-emerald-100 text-emerald-800" : "bg-teal-700 hover:bg-teal-800 text-white"}">
+                    <i class="fa-solid ${state.t2.reactionDone ? "fa-check" : "fa-play"}"></i>
+                    <span>${state.t2.reactionDone ? "Reaksi Tahap 2 Selesai (Rendemen > 98%)" : "Mulai Reaksi Tahap 2"}</span>
+                  </button>
+
+                  ${
+                    state.t2.reactionDone && !state.t2.completed
+                      ? `
+                    <button onclick="separateGlycerol2()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition flex items-center gap-2">
+                      <i class="fa-solid fa-filter"></i> Pisahkan Sisa Gliserol Tahap 2
+                    </button>
+                  `
+                      : ""
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button onclick="goToStep(3)" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+              </button>
+              <button onclick="unlockAndNext(5)" ${!state.t2.completed ? "disabled" : ""}
+                class="px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 ${state.t2.completed ? "bg-teal-700 hover:bg-teal-800 text-white" : "bg-slate-200 text-slate-400 cursor-not-allowed"}">
+                <span>Lanjut Pencucian & Pengeringan</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      window.setT2Temp = function (val) {
+        state.t2.temp = parseInt(val, 10);
+        renderStepContent();
+        renderApparatus();
+      };
+
+      window.setT2Dosing = function (val) {
+        state.t2.dosingPercent = parseInt(val, 10);
+        renderStepContent();
+        renderApparatus();
+      };
+
+      window.startT2Reaction = function () {
+        if (state.t2.temp < 58 || state.t2.temp > 62) {
+          showToast(
+            "Atur suhu reaksi Tahap 2 tepat pada 60°C (58–62°C).",
+            "warning",
+          );
+          return;
+        }
+        if (state.t2.dosingPercent !== 20) {
+          showToast(
+            "Masukkan tepat sisa 20% katalis metoksida segar pada Tahap 2.",
+            "warning",
+          );
+          return;
+        }
+        state.t2.isRunning = true;
+        addLog(
+          "Memulai Transesterifikasi Tahap 2 (20% metoksida segar, suhu 60°C).",
+        );
+        renderStepContent();
+        renderApparatus();
+
+        timerInterval = setInterval(() => {
+          state.t2.timeElapsed += 5;
+          if (state.t2.timeElapsed >= 60) {
+            state.t2.timeElapsed = 60;
+            state.t2.isRunning = false;
+            state.t2.reactionDone = true;
+            clearIntervals();
+            addLog(
+              "Transesterifikasi Tahap 2 selesai. Rendemen metil ester mencapai > 98%.",
+            );
+            showToast(
+              "Reaksi Tahap 2 tuntas! Pisahkan sedikit sisa gliserol.",
+              "success",
+            );
+          }
+          renderStepContent();
+          renderApparatus();
+        }, 220);
+      };
+
+      window.separateGlycerol2 = function () {
+        state.t2.completed = true;
+        addLog("Sisa gliserol Tahap 2 berhasil dipisahkan dari corong pisah.");
+        showToast(
+          "Sisa gliserol Tahap 2 terpisah. Biodiesel siap dicuci.",
+          "success",
+        );
+        renderStepContent();
+        renderApparatus();
+      };
+
+      // -------------------------------------------------------------------------
+      // TAHAP 5: PENCUCIAN UAP PANAS (3x, 50°C + KOCOK) & PENGERINGAN LABU LEHER 3
+      // -------------------------------------------------------------------------
+      function renderStep5(panel) {
+        const calc = getStoichiometry();
+        const p = state.purification;
+        const washDone = p.washCycle >= 3 && p.washPhase === "idle";
+
+        panel.innerHTML = `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Tahap 5 dari 6</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Pencucian (Kocok Uap Panas) & Pengeringan</h2>
+              <p class="text-sm text-slate-600 mt-1">
+                Cuci biodiesel <strong>3 kali</strong> dengan uap/air hangat <strong>50°C</strong> (volume 30% = ${calc.washWaterVol} mL/siklus) disertai <strong>pengocokan corong pisah</strong> hingga <strong>pH 7,0</strong>, lalu keringkan di <strong>labu leher tiga pada 100°C selama 30 menit</strong>.
+              </p>
+            </div>
+
+            <!-- Bagian A: Pencucian 3 Siklus (Kocok + Keluarkan Air Cucian) -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800">1. Pencucian Uap/Air Hangat 50°C & Kocok (3 Siklus)</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold ${washDone ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+                  pH Air Cucian: ${p.currentPh.toFixed(1)}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                ${[1, 2, 3]
+                  .map((idx) => {
+                    const done = p.washCycle >= idx;
+                    const active =
+                      p.washCycle + 1 === idx && p.washPhase !== "idle";
+                    return `
+                    <div class="p-2.5 rounded-xl border text-center text-xs font-semibold ${
+                      done
+                        ? "bg-emerald-50 border-emerald-300 text-emerald-800"
+                        : active
+                          ? "bg-sky-50 border-sky-300 text-sky-800"
+                          : "bg-white border-slate-200 text-slate-400"
+                    }">
+                      <i class="fa-solid ${done ? "fa-circle-check text-emerald-600" : active ? "fa-hands-holding-circle text-sky-600" : "fa-droplet"} mr-1"></i> Siklus ${idx}
+                    </div>
+                  `;
+                  })
+                  .join("")}
+              </div>
+
+              ${
+                washDone
+                  ? `
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <span class="text-xs font-semibold text-emerald-700 flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-check"></i> Pencucian 3 siklus selesai (Air jernih & netral pH 7,0).
+                  </span>
+                  ${
+                    !p.vacuumModeActive
+                      ? `
+                    <button onclick="moveToVacuumFlask()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                      <i class="fa-solid fa-flask"></i> Pindahkan ke Labu Leher 3
+                    </button>
+                  `
+                      : ""
+                  }
+                </div>
+              `
+                  : `
+                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                  <button onclick="shakeWashFunnel()" ${p.washPhase !== "idle" ? "disabled" : ""}
+                    class="px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 ${
+                      p.washPhase === "idle"
+                        ? "bg-sky-600 hover:bg-sky-700 text-white"
+                        : "bg-slate-200 text-slate-500 cursor-not-allowed"
+                    }">
+                    <i class="fa-solid fa-hands-holding-circle"></i>
+                    <span>${p.washPhase === "shaking" ? "Sedang Mengocok Corong Pisah..." : `1. Kocok Corong Pisah (Siklus ${p.washCycle + 1})`}</span>
+                  </button>
+
+                  <button onclick="drainWashWater()" ${p.washPhase !== "shaken" ? "disabled" : ""}
+                    class="px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 ${
+                      p.washPhase === "shaken"
+                        ? "bg-teal-700 hover:bg-teal-800 text-white"
+                        : "bg-slate-200 text-slate-400 cursor-not-allowed"
+                    }">
+                    <i class="fa-solid fa-faucet-drip"></i>
+                    <span>${p.washPhase === "draining" ? "Mengeluarkan Air Cucian..." : "2. Keluarkan Air Cucian"}</span>
+                  </button>
+                </div>
+              `
+              }
+            </div>
+
+            <!-- Bagian B: Pengeringan di Labu Leher 3 (Tanpa Pompa Air & Kondensor) -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800">2. Pengeringan di Labu Leher 3 (100°C selama 30 Menit)</span>
+                <span class="text-xs font-mono font-bold text-teal-700">${p.vacuumTime} / 30 Menit</span>
+              </div>
+
+              <p class="text-[11px] text-slate-500">
+                Labu leher tiga dipanaskan tanpa pompa air maupun kondensor agar uap air dan sisa metanol bebas menguap.
+              </p>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-600">Suhu Pemanasan Pengeringan (Target: 100°C)</span>
+                  <span class="font-mono font-bold text-rose-700">${p.vacuumTemp}°C</span>
+                </div>
+                <input type="range" min="30" max="110" value="${p.vacuumTemp}" oninput="setVacuumTemp(this.value)"
+                  class="w-full accent-teal-700 cursor-pointer" />
+              </div>
+
+              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="bg-teal-600 h-full transition-all duration-200" style="width: ${(p.vacuumTime / 30) * 100}%"></div>
+              </div>
+
+              <button onclick="startVacuumDrying()" ${!washDone || p.vacuumRunning || p.completed ? "disabled" : ""}
+                class="px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 ${
+                  p.completed
+                    ? "bg-emerald-100 text-emerald-800"
+                    : !washDone
+                      ? "bg-slate-200 text-slate-400 cursor-not-allowed"
+                      : "bg-teal-700 hover:bg-teal-800 text-white"
+                }">
+                <i class="fa-solid ${p.completed ? "fa-check" : "fa-temperature-arrow-up"}"></i>
+                <span>${p.completed ? "Biodiesel Jernih & Bebas Air!" : "Mulai Pengeringan (100°C)"}</span>
+              </button>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button onclick="goToStep(4)" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+              </button>
+              <button onclick="unlockAndNext(6)" ${!p.completed ? "disabled" : ""}
+                class="px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 ${p.completed ? "bg-teal-700 hover:bg-teal-800 text-white" : "bg-slate-200 text-slate-400 cursor-not-allowed"}">
+                <span>Lihat Evaluasi & Laporan</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      window.shakeWashFunnel = function () {
+        if (
+          state.purification.washCycle >= 3 ||
+          state.purification.washPhase !== "idle"
+        )
+          return;
+        state.purification.washPhase = "shaking";
+        addLog(
+          `Mengocok perlahan corong pisah dengan uap/air hangat 50°C (Siklus ${state.purification.washCycle + 1}/3)...`,
+        );
+        renderStepContent();
+        renderApparatus();
+
+        setTimeout(() => {
+          state.purification.washPhase = "shaken";
+          showToast(
+            "Pengocokan selesai & 2 lapisan terbentuk. Klik Keluarkan Air Cucian.",
+            "info",
+          );
+          renderStepContent();
+          renderApparatus();
+        }, 1500);
+      };
+
+      window.drainWashWater = function () {
+        if (state.purification.washPhase !== "shaken") return;
+        state.purification.washPhase = "draining";
+        renderStepContent();
+        renderApparatus();
+
+        setTimeout(() => {
+          state.purification.washPhase = "idle";
+          state.purification.washCycle += 1;
+          const phMap = { 1: 8.8, 2: 7.6, 3: 7.0 };
+          state.purification.currentPh = phMap[state.purification.washCycle];
+          addLog(
+            `Pencucian siklus ${state.purification.washCycle}/3 selesai (pH air cucian: ${state.purification.currentPh.toFixed(1)}).`,
+          );
+          if (state.purification.washCycle === 3) {
+            state.purification.vacuumModeActive = true;
+            showToast(
+              "Air pencucian sudah jernih (pH 7,0)! Biodiesel dipindahkan ke labu leher 3 untuk pengeringan.",
+              "success",
+            );
+          }
+          renderStepContent();
+          renderApparatus();
+        }, 1100);
+      };
+
+      window.moveToVacuumFlask = function () {
+        state.purification.vacuumModeActive = true;
+        renderStepContent();
+        renderApparatus();
+      };
+
+      window.setVacuumTemp = function (val) {
+        state.purification.vacuumTemp = parseInt(val, 10);
+        renderStepContent();
+        renderApparatus();
+      };
+
+      window.startVacuumDrying = function () {
+        if (
+          state.purification.vacuumTemp < 98 ||
+          state.purification.vacuumTemp > 102
+        ) {
+          showToast(
+            "Atur suhu pengeringan tepat pada 100°C (98–102°C).",
+            "warning",
+          );
+          return;
+        }
+        state.purification.vacuumModeActive = true;
+        state.purification.vacuumRunning = true;
+        addLog(
+          "Memulai pengeringan biodiesel di labu leher 3 (tanpa pompa/kondensor) pada suhu 100°C selama 30 menit.",
+        );
+        renderStepContent();
+        renderApparatus();
+
+        timerInterval = setInterval(() => {
+          state.purification.vacuumTime += 5;
+          if (state.purification.vacuumTime >= 30) {
+            state.purification.vacuumTime = 30;
+            state.purification.vacuumRunning = false;
+            state.purification.completed = true;
+            clearIntervals();
+            addLog(
+              "Pengeringan selesai. Biodiesel murni jernih telah diperoleh.",
+            );
+            showToast(
+              "Selamat! Biodiesel murni jernih berhasil disintesis.",
+              "success",
+            );
+          }
+          renderStepContent();
+          renderApparatus();
+        }, 240);
+      };
+
+      // -------------------------------------------------------------------------
+      // TAHAP 6: EVALUASI PEMAHAMAN & EKSPOR LAPORAN PRAKTIKUM SISWA
+      // -------------------------------------------------------------------------
+      function renderStep6(panel) {
+        const questions = [
+          {
+            id: "q1",
+            q: "1. Mengapa reaksi transesterifikasi dilakukan dalam 2 tahap (80% dan 20%)?",
+            opts: [
+              {
+                val: "a",
+                text: "Karena reaksi bersifat bolak-balik (reversible); pembuangan gliserol di tahap 1 mendorong konversi sisa minyak > 98% di tahap 2.",
+              },
+              {
+                val: "b",
+                text: "Untuk menurunkan titik didih minyak agar tidak memerlukan pemanasan.",
+              },
+              {
+                val: "c",
+                text: "Agar gliserol ikut larut bersama biodiesel sehingga volume bertambah.",
+              },
+            ],
+            correct: "a",
+          },
+          {
+            id: "q2",
+            q: "2. Apa fungsi utama kondensor refluks yang dialiri air oleh pompa akuarium pada labu leher tiga?",
+            opts: [
+              { val: "a", text: "Mendinginkan minyak hingga membeku." },
+              {
+                val: "b",
+                text: "Mengembunkan kembali uap metanol (titik didih 64,7°C) agar tidak hilang menguap.",
+              },
+              {
+                val: "c",
+                text: "Menyaring kotoran padat pada minyak jelantah.",
+              },
+            ],
+            correct: "b",
+          },
+          {
+            id: "q3",
+            q: "3. Kapan bahan baku biodiesel wajib melalui reaksi pra-esterifikasi katalis asam (H2SO4)?",
+            opts: [
+              {
+                val: "a",
+                text: "Ketika angka asam sampel > 3 mg KOH/g sampel agar tidak membentuk sabun saat bertemu KOH.",
+              },
+              {
+                val: "b",
+                text: "Setiap kali menggunakan minyak sawit murni yang baru.",
+              },
+              {
+                val: "c",
+                text: "Setelah proses pengeringan pada suhu 100°C.",
+              },
+            ],
+            correct: "a",
+          },
+        ];
+
+        let score = 0;
+        questions.forEach((item) => {
+          if (state.quizAnswers[item.id] === item.correct) score += 1;
+        });
+
+        const s = state.student || {
+          nama: "-",
+          nis: "-",
+          rombel: "-",
+          rayon: "-",
+        };
+        const c = getStoichiometry();
+
+        panel.innerHTML = `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Tahap 6 dari 6</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Evaluasi & Laporan Praktikum Siswa</h2>
+              <p class="text-sm text-slate-600 mt-1">
+                Jawab 3 pertanyaan konsep PIPAS di bawah ini, lalu salin laporan hasil praktikum lengkap dengan identitas Anda.
+              </p>
+            </div>
+
+            <!-- Ringkasan Identitas & Hasil Praktikum -->
+            <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200 text-xs text-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div><strong>Nama Praktikan:</strong> ${s.nama}</div>
+              <div><strong>NIS:</strong> <span class="font-mono">${s.nis}</span></div>
+              <div><strong>Rombel / Rayon:</strong> ${s.rombel} / ${s.rayon}</div>
+              <div><strong>Sampel & Rendemen:</strong> ${state.oilVolume} mL (Rendemen &gt; 98%)</div>
+              <div><strong>Metanol & KOH T1 (80%):</strong> ${c.meth1} gr &amp; ${c.koh1} gr</div>
+              <div><strong>Metanol & KOH T2 (20%):</strong> ${c.meth2} gr &amp; ${c.koh2} gr</div>
+            </div>
+
+            <!-- Kuis Pemahaman -->
+            <div class="space-y-4">
+              ${questions
+                .map(
+                  (item) => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                  <div class="text-xs font-bold text-slate-900">${item.q}</div>
+                  <div class="space-y-2">
+                    ${item.opts
+                      .map((opt) => {
+                        const checked = state.quizAnswers[item.id] === opt.val;
+                        let borderStyle = checked
+                          ? "border-teal-600 bg-teal-50/60"
+                          : "border-slate-200 bg-white";
+                        if (state.quizSubmitted) {
+                          if (opt.val === item.correct)
+                            borderStyle =
+                              "border-emerald-500 bg-emerald-50 text-emerald-950";
+                          else if (checked && opt.val !== item.correct)
+                            borderStyle =
+                              "border-rose-400 bg-rose-50 text-rose-950";
+                        }
+                        return `
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl border text-xs cursor-pointer transition ${borderStyle}">
+                          <input type="radio" name="${item.id}" value="${opt.val}" ${checked ? "checked" : ""}
+                            onchange="selectQuizAnswer('${item.id}', '${opt.val}')" class="mt-0.5 accent-teal-700" />
+                          <span>${opt.text}</span>
+                        </label>
+                      `;
+                      })
+                      .join("")}
+                  </div>
+                </div>
+              `,
+                )
+                .join("")}
+            </div>
+
+            ${
+              state.quizSubmitted
+                ? `
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+                <div class="text-xs font-bold text-emerald-900">
+                  <i class="fa-solid fa-award text-emerald-600 mr-1.5"></i>
+                  Skor Evaluasi Pemahaman: ${score} / 3 (${Math.round((score / 3) * 100)}%)
+                </div>
+                <span class="text-xs font-semibold text-emerald-700">Praktikum Tuntas</span>
+              </div>
+            `
+                : ""
+            }
+
+            <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <button onclick="goToStep(5)" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+              </button>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="submitQuiz()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-check-double"></i> Periksa Jawaban
+                </button>
+                <button onclick="copyLabReport()" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-copy"></i> Salin Laporan Praktikum
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      window.selectQuizAnswer = function (qid, val) {
+        state.quizAnswers[qid] = val;
+        renderStepContent();
+      };
+
+      window.submitQuiz = function () {
+        if (
+          !state.quizAnswers.q1 ||
+          !state.quizAnswers.q2 ||
+          !state.quizAnswers.q3
+        ) {
+          showToast(
+            "Jawab semua 3 pertanyaan evaluasi terlebih dahulu.",
+            "warning",
+          );
+          return;
+        }
+        state.quizSubmitted = true;
+        renderStepper();
+        renderStepContent();
+        addLog("Evaluasi pemahaman praktikum diselesaikan.");
+        showToast("Jawaban evaluasi berhasil diperiksa!", "success");
+      };
+
+      window.copyLabReport = function () {
+        const s = state.student || {
+          nama: "-",
+          nis: "-",
+          rombel: "-",
+          rayon: "-",
+        };
+        const c = getStoichiometry();
+        let score = 0;
+        if (state.quizAnswers.q1 === "a") score++;
+        if (state.quizAnswers.q2 === "b") score++;
+        if (state.quizAnswers.q3 === "a") score++;
+
+        const reportText = [
+          "=== LAPORAN PRAKTIKUM LAB MAYA PIPAS ===",
+          "Judul: Pembuatan Biodiesel (Transesterifikasi 2 Tahap)",
+          `Nama Lengkap : ${s.nama}`,
+          `NIS          : ${s.nis}`,
+          `Rombel       : ${s.rombel}`,
+          `Rayon        : ${s.rayon}`,
+          "----------------------------------------",
+          `Sampel Minyak: ${state.oilType === "high_ffa" ? "Minyak Jelantah (FFA > 3 mg KOH/g)" : "Minyak Sawit (FFA < 3 mg KOH/g)"}`,
+          `Volume/Densitas: ${state.oilVolume} mL / ${state.oilDensity} gr/mL (Bobot: ${c.oilMass} gr)`,
+          `Total Metanol (15%) & KOH (1,5%): ${c.totalMethanol} gr & ${c.totalKoh} gr`,
+          `Tahap 1 (80%): Metanol ${c.meth1} gr + KOH ${c.koh1} gr (60°C, 60 menit)`,
+          `Tahap 2 (20%): Metanol ${c.meth2} gr + KOH ${c.koh2} gr (60°C, 60 menit)`,
+          `Pemurnian: Pencucian Kocok Uap Panas 3x (50°C, pH akhir 7,0) & Pengeringan Labu Leher 3 100°C (30 menit)`,
+          `Skor Evaluasi: ${score}/3 (${Math.round((score / 3) * 100)}%)`,
+          "========================================",
+        ].join("\n");
+
+        const textarea = document.createElement("textarea");
+        textarea.value = reportText;
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand("copy");
+          showToast(
+            "Laporan praktikum lengkap berhasil disalin ke clipboard!",
+            "success",
+          );
+          addLog("Laporan praktikum disalin ke clipboard.");
+        } catch (err) {
+          showToast("Gagal menyalin laporan otomatis.", "error");
+        }
+        document.body.removeChild(textarea);
+      };
+
+      // =========================================================================
+      // INISIALISASI SAAT HALAMAN DIMUAT
+      // =========================================================================
+      window.addEventListener("DOMContentLoaded", () => {
+        restoreStudentSession();
+      });
+    </script>
+  </body>
+</html>
